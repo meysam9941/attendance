@@ -1,0 +1,2515 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0F766E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="حضور و تکلیف">
+<meta name="mobile-web-app-capable" content="yes">
+<title>حضور و تکلیف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAFAF7; --surface: #FFFFFF; --surface-2: #F5F5F0;
+  --border: #E5E7EB; --text: #1F2937; --text-muted: #6B7280;
+  --primary: #0F766E; --primary-light: #CCFBF1;
+  --success: #10B981; --success-light: #D1FAE5;
+  --danger: #EF4444; --danger-light: #FEE2E2;
+  --warning: #F59E0B; --warning-light: #FEF3C7;
+  --shadow: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.03);
+  --shadow-lg: 0 4px 12px rgba(0,0,0,0.08);
+  --radius: 12px; --radius-sm: 8px;
+}
+[data-theme="dark"] {
+  --bg: #0F172A; --surface: #1E293B; --surface-2: #334155;
+  --border: #334155; --text: #F1F5F9; --text-muted: #94A3B8;
+  --primary: #14B8A6; --primary-light: #134E4A;
+  --success: #34D399; --success-light: #064E3B;
+  --danger: #F87171; --danger-light: #7F1D1D;
+  --warning: #FBBF24; --warning-light: #78350F;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+  background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.6;
+  min-height: 100vh; transition: background 0.2s, color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; font-size: inherit; touch-action: manipulation; }
+input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+input[readonly] { cursor: pointer; }
+
+.topbar { position: sticky; top: 0; z-index: 50; background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 20px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.brand { font-weight: 700; font-size: 17px; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+.spacer { flex: 1; }
+.class-select { padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); min-width: 140px; }
+.icon-btn { width: 38px; height: 38px; border-radius: var(--radius-sm); display: inline-flex; align-items: center; justify-content: center; background: var(--surface-2); transition: background 0.15s; }
+.icon-btn:hover { background: var(--border); }
+
+.tabs { display: flex; gap: 4px; padding: 8px 20px; background: var(--surface); border-bottom: 1px solid var(--border); overflow-x: auto; position: sticky; top: 62px; z-index: 40; }
+.tab { padding: 8px 16px; border-radius: var(--radius-sm); color: var(--text-muted); font-weight: 500; transition: all 0.15s; white-space: nowrap; }
+.tab:hover { background: var(--surface-2); }
+.tab.active { background: var(--primary); color: white; }
+
+.main { max-width: 960px; margin: 0 auto; padding: 20px; }
+.page { display: none; }
+.page.active { display: block; }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; box-shadow: var(--shadow); }
+
+.btn { padding: 10px 18px; border-radius: var(--radius-sm); font-weight: 500; transition: all 0.15s; display: inline-flex; align-items: center; gap: 6px; justify-content: center; }
+.btn-sm { padding: 6px 12px; font-size: 13px; }
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { filter: brightness(1.1); }
+.btn-secondary { background: var(--surface-2); color: var(--text); }
+.btn-secondary:hover { background: var(--border); }
+.btn-success { background: var(--success); color: white; }
+.btn-success:hover { filter: brightness(1.05); }
+.btn-danger { background: var(--danger); color: white; }
+
+.summary { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.summary .card { margin: 0; text-align: center; }
+.summary .num { font-size: 28px; font-weight: 700; }
+.summary .lbl { font-size: 13px; color: var(--text-muted); }
+.summary .sent { color: var(--success); }
+.summary .not-sent { color: var(--danger); }
+
+.today-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px; }
+.today-date { font-size: 20px; font-weight: 700; }
+.today-class { color: var(--text-muted); font-size: 14px; }
+.today-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.date-input { padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); font-family: inherit; font-size: 13px; outline: none; transition: border-color 0.15s; }
+.date-input:focus { border-color: var(--primary); }
+.date-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+
+.day-type-bar { margin-bottom: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.no-class-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; background: var(--warning-light); color: var(--warning); border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; border: 1px solid var(--warning); }
+
+/* ==== Snapshot bar (فاز ۳) ==== */
+.snapshot-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.snap-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; text-align: center; }
+.snap-label { display: block; font-size: 11px; color: var(--text-muted); font-weight: 500; margin-bottom: 4px; }
+.snap-value { font-size: 16px; font-weight: 700; }
+.snap-diff { font-size: 12px; margin-inline-start: 4px; font-weight: 500; }
+.snap-diff.up { color: var(--success); }
+.snap-diff.down { color: var(--danger); }
+.snap-item.attention { cursor: pointer; transition: background 0.15s; }
+.snap-item.attention:hover { background: var(--warning-light); }
+
+/* ==== Unrecorded banner (فاز ۳) ==== */
+.unrecorded-banner { background: var(--warning-light); border: 1px solid var(--warning); border-radius: var(--radius-sm); padding: 12px 16px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14px; }
+.unrecorded-banner .ub-text { flex: 1; min-width: 200px; color: var(--text); }
+
+/* ==== Trend badge (فاز ۳) ==== */
+.trend-badge { display: inline-block; margin-inline-end: 6px; font-size: 14px; line-height: 1; }
+
+/* ==== Dashboard (فاز ۲) ==== */
+.dashboard-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; }
+.dash-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
+.dash-status { font-size: 15px; font-weight: 600; }
+.dash-status.excellent { color: var(--success); }
+.dash-status.good { color: var(--primary); }
+.dash-status.warning { color: var(--warning); }
+.dash-status.critical { color: var(--danger); }
+.dash-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.dash-metric { background: var(--surface-2); border-radius: var(--radius-sm); padding: 12px; text-align: center; }
+.dash-metric .dm-num { font-size: 22px; font-weight: 700; }
+.dash-metric .dm-lbl { font-size: 12px; color: var(--text-muted); }
+.dash-metric .dm-diff { font-size: 12px; font-weight: 500; margin-top: 4px; }
+.dash-metric .dm-diff.up { color: var(--success); }
+.dash-metric .dm-diff.down { color: var(--danger); }
+
+.mini-chart { display: flex; align-items: flex-end; gap: 4px; height: 90px; margin: 12px 0; padding: 8px 0; }
+.mc-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.mc-bar-wrap { width: 100%; height: 60px; display: flex; align-items: flex-end; }
+.mc-bar { width: 100%; background: var(--primary); border-radius: 3px 3px 0 0; min-height: 2px; transition: height 0.3s; }
+.mc-bar.empty { background: var(--surface-2); }
+.mc-bar.low { background: var(--danger); }
+.mc-bar.med { background: var(--warning); }
+.mc-bar.high { background: var(--success); }
+.mc-lbl { font-size: 10px; color: var(--text-muted); font-weight: 500; }
+
+.day-extremes { display: flex; gap: 12px; font-size: 13px; margin-top: 8px; flex-wrap: wrap; }
+.day-extremes .de-item { display: flex; align-items: center; gap: 6px; }
+.day-extremes .de-label { color: var(--text-muted); }
+
+/* ==== Quick report buttons (فاز ۲) ==== */
+.quick-reports { display: flex; gap: 8px; flex-wrap: wrap; }
+.qr-btn { padding: 10px 14px; border-radius: var(--radius-sm); background: var(--surface-2); font-weight: 500; font-size: 13px; transition: all 0.15s; display: inline-flex; align-items: center; gap: 6px; }
+.qr-btn:hover { background: var(--border); }
+
+.students-list { display: flex; flex-direction: column; gap: 8px; }
+.student-row { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); transition: all 0.15s; }
+.student-row-main { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.student-name { flex: 1; font-weight: 500; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.student-name:hover { color: var(--primary); }
+.toggle-group { display: flex; gap: 3px; background: var(--surface-2); border-radius: var(--radius-sm); padding: 3px; }
+.toggle-btn { padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 500; color: var(--text-muted); transition: all 0.15s; white-space: nowrap; }
+.toggle-btn:hover { color: var(--text); }
+.toggle-btn.active.present { background: var(--success); color: white; }
+.toggle-btn.active.absent { background: var(--warning); color: white; }
+.toggle-btn.active.absent.excused { background: var(--warning); }
+.toggle-btn.active.absent.unexcused { background: var(--danger); }
+.toggle-btn.active.sent { background: var(--success); color: white; }
+.toggle-btn.active.not-sent { background: var(--danger); color: white; }
+
+.sub-options { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; padding-top: 6px; border-top: 1px dashed var(--border); }
+.sub-options .toggle-btn { padding: 4px 10px; font-size: 12px; background: var(--surface-2); }
+.sub-options .toggle-btn.active.sent, .sub-options .toggle-btn.active.absent { color: white; }
+.sub-options .toggle-btn.active.incomplete { background: var(--warning); color: white; }
+.sub-options .toggle-btn.active.late { background: var(--primary); color: white; }
+.sub-hint { font-size: 12px; color: var(--text-muted); }
+.sub-badge { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 500; background: var(--warning-light); color: var(--warning); cursor: pointer; user-select: none; margin-top: 4px; align-self: flex-start; border: none; }
+.sub-badge:hover { filter: brightness(0.95); }
+.att-note-input { padding: 5px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); font-family: inherit; font-size: 12px; outline: none; min-width: 160px; }
+.att-note-input:focus { border-color: var(--primary); }
+
+.filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.chip { padding: 6px 14px; border-radius: 999px; background: var(--surface-2); font-size: 13px; font-weight: 500; transition: all 0.15s; }
+.chip:hover { background: var(--border); }
+.chip.active { background: var(--primary); color: white; }
+.custom-range { margin-top: 12px; display: none; gap: 8px; flex-wrap: wrap; }
+.custom-range.show { display: flex; }
+
+.report-table { width: 100%; border-collapse: collapse; }
+.report-table th, .report-table td { padding: 10px 8px; text-align: right; border-bottom: 1px solid var(--border); }
+.report-table th { font-weight: 600; color: var(--text-muted); font-size: 13px; cursor: pointer; user-select: none; }
+.report-table th:hover { color: var(--text); }
+.report-table td { font-size: 14px; }
+.report-table tr:hover td { background: var(--surface-2); }
+.progress { width: 100%; height: 6px; background: var(--surface-2); border-radius: 3px; overflow: hidden; min-width: 60px; }
+.progress > div { height: 100%; background: var(--success); transition: width 0.3s; }
+.progress.warn > div { background: var(--warning); }
+.progress.bad > div { background: var(--danger); }
+
+.form-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.form-row label { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+.form-row input, .form-row select, .form-row textarea { padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); outline: none; transition: border-color 0.15s; width: 100%; }
+.form-row input:focus, .form-row select:focus, .form-row textarea:focus { border-color: var(--primary); }
+
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+.modal-overlay.open { display: flex; }
+.modal { background: var(--surface); border-radius: var(--radius); padding: 20px; max-width: 500px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-lg); }
+.modal-title { font-weight: 700; font-size: 17px; margin-bottom: 16px; }
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+
+.empty { text-align: center; padding: 40px 20px; color: var(--text-muted); }
+.empty .emoji { font-size: 48px; margin-bottom: 12px; }
+.empty p { margin-bottom: 16px; }
+
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--text); color: var(--surface); padding: 10px 20px; border-radius: var(--radius-sm); font-size: 14px; box-shadow: var(--shadow-lg); transition: transform 0.3s; z-index: 300; pointer-events: none; }
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+.search-box { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); margin-bottom: 12px; outline: none; }
+.search-box:focus { border-color: var(--primary); }
+
+.autosave-badge { margin-top: 20px; text-align: center; font-size: 12px; color: var(--text-muted); }
+
+.callout { background: var(--warning-light); border: 1px solid var(--warning); border-radius: var(--radius-sm); padding: 12px 16px; margin-bottom: 12px; font-size: 14px; }
+.callout strong { color: var(--text); }
+.callout.danger { background: var(--danger-light); border-color: var(--danger); }
+.callout.info { background: var(--primary-light); border-color: var(--primary); }
+
+.student-overlay { position: fixed; inset: 0; background: var(--bg); z-index: 90; display: none; overflow-y: auto; }
+.student-overlay.open { display: block; }
+.student-page { max-width: 900px; margin: 0 auto; padding: 20px; }
+.student-page-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; position: sticky; top: 0; background: var(--bg); padding: 12px 0; z-index: 5; flex-wrap: wrap; }
+.student-page-title { font-size: 20px; font-weight: 700; flex: 1; min-width: 120px; }
+
+.stat-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; text-align: center; }
+.stat-num { font-size: 22px; font-weight: 700; }
+.stat-lbl { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+.timeline { display: flex; flex-direction: column; gap: 6px; }
+.timeline-row { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); flex-wrap: wrap; }
+.timeline-row.no-record { opacity: 0.7; background: var(--surface-2); }
+.timeline-date { font-size: 13px; min-width: 140px; font-weight: 500; }
+.timeline-status { display: flex; gap: 4px; flex: 1; flex-wrap: wrap; }
+.status-badge { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 500; }
+.status-badge.sent { background: var(--success-light); color: var(--success); }
+.status-badge.not-sent { background: var(--danger-light); color: var(--danger); }
+.status-badge.present { background: var(--success-light); color: var(--success); }
+.status-badge.absent { background: var(--danger-light); color: var(--danger); }
+.status-badge.absent.excused { background: var(--warning-light); color: var(--warning); }
+.status-badge.incomplete { background: var(--warning-light); color: var(--warning); }
+.status-badge.late { background: var(--primary-light); color: var(--primary); }
+.status-badge.muted { background: var(--surface-2); color: var(--text-muted); }
+.status-badge.noclass { background: var(--warning-light); color: var(--warning); }
+
+.parent-text-area { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); font-family: inherit; font-size: 14px; line-height: 1.8; resize: vertical; min-height: 140px; outline: none; }
+.parent-text-area:focus { border-color: var(--primary); }
+
+.cat-item { padding: 8px 10px; border-radius: var(--radius-sm); margin-bottom: 6px; font-size: 13px; display: flex; align-items: flex-start; gap: 8px; }
+.cat-item.strong { background: var(--danger-light); border-right: 3px solid var(--danger); }
+.cat-item.medium { background: var(--warning-light); border-right: 3px solid var(--warning); }
+.cat-item.success { background: var(--success-light); border-right: 3px solid var(--success); }
+.cat-item .cat-label { font-weight: 600; margin-bottom: 2px; }
+.cat-item .cat-names { color: var(--text); }
+.cat-item .cat-action { color: var(--text-muted); font-size: 12px; margin-top: 2px; }
+
+.weekly-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.weekly-day-item { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; background: var(--surface-2); border-radius: var(--radius-sm); cursor: pointer; transition: all 0.15s; font-size: 11px; font-weight: 500; }
+.weekly-day-item:hover { background: var(--border); }
+.weekly-day-item input { width: 18px; height: 18px; cursor: pointer; }
+.weekly-day-item.on { background: var(--primary-light); }
+.weekly-day-item.on span { color: var(--primary); font-weight: 600; }
+
+.date-picker-panel { position: fixed; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-lg); padding: 12px; width: 310px; max-width: calc(100vw - 20px); z-index: 150; animation: dpPop 0.15s ease-out; user-select: none; }
+@keyframes dpPop { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+.dp-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap: 6px; }
+.dp-nav { width: 32px; height: 32px; border-radius: 6px; background: var(--surface-2); font-size: 20px; font-weight: 700; color: var(--text); display: inline-flex; align-items: center; justify-content: center; transition: background 0.15s; }
+.dp-nav:hover { background: var(--border); }
+.dp-title { font-weight: 700; font-size: 14px; text-align: center; flex: 1; }
+.dp-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin-bottom: 4px; }
+.dp-wd { text-align: center; font-size: 11px; color: var(--text-muted); font-weight: 600; padding: 4px 0; }
+.dp-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.dp-cell { aspect-ratio: 1; min-height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 6px; font-size: 13px; position: relative; transition: background 0.1s; }
+.dp-empty { visibility: hidden; }
+.dp-day { background: transparent; color: var(--text); font-weight: 500; }
+.dp-day:hover { background: var(--surface-2); }
+.dp-day.dp-selected { background: var(--primary); color: white; font-weight: 700; }
+.dp-day.dp-selected:hover { background: var(--primary); filter: brightness(1.1); }
+.dp-day.dp-today-mark { box-shadow: inset 0 0 0 2px var(--primary); font-weight: 700; }
+.dp-day.dp-today-mark.dp-selected { box-shadow: inset 0 0 0 2px white; }
+.dp-dot { position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 7px; height: 7px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 2px var(--surface); z-index: 1; }
+.dp-dot.noclass { background: var(--warning); }
+.dp-selected .dp-dot { background: white; box-shadow: 0 0 0 2px var(--primary); }
+.dp-day.has-data { background: var(--primary-light); }
+.dp-day.has-data:hover { background: var(--primary-light); filter: brightness(0.95); }
+.dp-day.has-noclass { background: var(--warning-light); }
+.dp-day.has-noclass:hover { background: var(--warning-light); filter: brightness(0.95); }
+.dp-footer { margin-top: 8px; display: flex; justify-content: center; gap: 6px; }
+.dp-today { padding: 6px 16px; border-radius: 6px; background: var(--surface-2); font-size: 12px; font-weight: 500; color: var(--text); transition: background 0.15s; }
+.dp-today:hover { background: var(--border); }
+
+@media print {
+  body { background: white; color: #000; }
+  .topbar, .tabs, .filters, .autosave-badge, .no-print, .icon-btn, .toast, .today-actions, .search-box, .date-input, .date-row, .sub-options, .sub-badge, .student-page-header button, .date-picker-panel, .day-type-bar, .snapshot-bar, .unrecorded-banner, .quick-reports, .dashboard-card { display: none !important; }
+  .main { max-width: none; padding: 0; }
+  .card { box-shadow: none; border: none; padding: 0; margin-bottom: 12px; }
+  .page { display: none !important; }
+  .page.active { display: block !important; }
+  .report-table { border-collapse: collapse; width: 100%; }
+  .report-table th, .report-table td { border-bottom: 1px solid #ccc; padding: 8px 6px; }
+  .report-table tr { page-break-inside: avoid; }
+  .callout { border: 1px solid #ccc; background: #f9f9f9; }
+  .student-overlay { position: static; }
+}
+
+@media (max-width: 640px) {
+  .main { padding: 12px; }
+  .student-page { padding: 12px; }
+  .student-row-main { gap: 6px; }
+  .student-name { width: 100%; }
+  .summary .num { font-size: 22px; }
+  .topbar { padding: 10px 12px; gap: 8px; }
+  .tabs { padding: 6px 12px; top: 56px; }
+  .report-table th, .report-table td { padding: 8px 4px; font-size: 12px; }
+  .toggle-btn { padding: 7px 10px; font-size: 12px; }
+  .brand { font-size: 15px; }
+  .student-page-title { font-size: 17px; }
+  .timeline-date { min-width: 120px; font-size: 12px; }
+  .date-picker-panel { width: 290px; padding: 10px; }
+  .dp-cell { min-height: 32px; font-size: 12px; }
+  .weekly-day-item { font-size: 10px; padding: 6px 2px; }
+  .snapshot-bar { grid-template-columns: 1fr; gap: 6px; }
+  .snap-item { padding: 8px 10px; }
+  .snap-value { font-size: 14px; }
+  .mini-chart { height: 75px; }
+  .dash-metrics { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">📋 حضور و تکلیف</div>
+  <div class="spacer"></div>
+  <select class="class-select" id="classSelect" title="انتخاب کلاس"></select>
+  <button class="icon-btn" id="darkToggle" title="تم تاریک/روشن">🌙</button>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-page="today">امروز</button>
+  <button class="tab" data-page="report">گزارش</button>
+  <button class="tab" data-page="students">دانش‌آموزان</button>
+  <button class="tab" data-page="settings">تنظیمات</button>
+</nav>
+
+<main class="main">
+
+  <section class="page active" id="page-today">
+    <div class="today-header">
+      <div>
+        <div class="today-date" id="todayDate"></div>
+        <div class="date-row">
+          <input type="text" class="date-input" id="todayDateInput" placeholder="روی کادر بزنید" dir="ltr" style="width:130px;" readonly>
+          <button class="btn btn-secondary btn-sm" id="goTodayBtn">برو به امروز</button>
+        </div>
+        <div class="today-class" id="todayClass" style="margin-top:6px;"></div>
+      </div>
+      <div class="today-actions" id="todayActions"></div>
+    </div>
+
+    <div class="day-type-bar" id="dayTypeBar"></div>
+
+    <div class="snapshot-bar" id="snapshotBar"></div>
+    <div id="unrecordedBannerContainer"></div>
+
+    <div class="summary">
+      <div class="card"><div class="num sent" id="sentCount">۰</div><div class="lbl">ارسال کردند</div></div>
+      <div class="card"><div class="num not-sent" id="notSentCount">۰</div><div class="lbl">ارسال نکردند</div></div>
+    </div>
+
+    <input type="search" class="search-box" id="studentSearch" placeholder="جستجوی دانش‌آموز...">
+    <div class="students-list" id="todayList"></div>
+    <div class="autosave-badge" id="autosaveBadge">ذخیره خودکار فعال است</div>
+  </section>
+
+  <section class="page" id="page-report">
+    <div class="card no-print">
+      <div class="filters" id="reportFilters">
+        <button class="chip active" data-range="week">هفتگی</button>
+        <button class="chip" data-range="month">ماهانه</button>
+        <button class="chip" data-range="30days">۳۰ روز اخیر</button>
+        <button class="chip" data-range="custom">بازه دلخواه</button>
+      </div>
+      <div id="customRange" class="custom-range">
+        <div class="form-row" style="flex:1; margin:0;">
+          <label>از تاریخ</label>
+          <input type="text" id="fromDate" placeholder="روی کادر بزنید" dir="ltr" readonly>
+        </div>
+        <div class="form-row" style="flex:1; margin:0;">
+          <label>تا تاریخ</label>
+          <input type="text" id="toDate" placeholder="روی کادر بزنید" dir="ltr" readonly>
+        </div>
+      </div>
+    </div>
+
+    <div id="dashboardContainer"></div>
+
+    <div class="summary">
+      <div class="card"><div class="num" id="avgSubmission">۰٪</div><div class="lbl">میانگین مشارکت</div></div>
+      <div class="card"><div class="num" id="avgAttendance">۰٪</div><div class="lbl">میانگین حضور</div></div>
+    </div>
+
+    <div id="reportCallout"></div>
+
+    <div class="card"><div id="reportTableContainer"></div></div>
+
+    <div class="card no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn btn-primary" id="copyReport">📋 کپی متن گزارش</button>
+      <button class="btn btn-secondary" id="printReport">🖨️ PDF / چاپ</button>
+      <button class="btn btn-secondary" id="wordReport">📄 خروجی Word</button>
+      <button class="btn btn-secondary" id="csvReport">📊 خروجی Excel (CSV)</button>
+    </div>
+
+    <div class="card no-print">
+      <div style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">گزارش‌های سریع:</div>
+      <div class="quick-reports">
+        <button class="qr-btn" id="quickNeedAttention">🚨 نیازمند توجه</button>
+        <button class="qr-btn" id="quickTopStudents">🏆 برترین‌ها</button>
+        <button class="qr-btn" id="quickParentMessages">📨 پیام همه والدین</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-students">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px; flex-wrap:wrap;">
+        <h3 style="font-size:16px;">دانش‌آموزان کلاس <span id="studentsClassLabel"></span></h3>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-primary btn-sm" id="addStudentBtn">+ افزودن</button>
+          <button class="btn btn-secondary btn-sm" id="bulkAddBtn">افزودن گروهی</button>
+        </div>
+      </div>
+      <div id="studentsList"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:16px; margin-bottom:12px;">مدیریت کلاس‌ها</h3>
+      <div id="classesList"></div>
+      <button class="btn btn-primary btn-sm" id="addClassBtn" style="margin-top:12px;">+ افزودن کلاس</button>
+    </div>
+  </section>
+
+  <section class="page" id="page-settings">
+    <div class="card">
+      <h3 style="font-size:16px; margin-bottom:12px;">اطلاعات سربرگ گزارش</h3>
+      <div class="form-row"><label>نام مدرسه</label><input type="text" id="schoolName" placeholder="مثلاً دبستان شهید بهشتی"></div>
+      <div class="form-row"><label>نام معلم</label><input type="text" id="teacherName" placeholder="نام و نام خانوادگی"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:16px; margin-bottom:12px;">الگوی هفتگی کلاس</h3>
+      <p style="color:var(--text-muted); font-size:13px; margin-bottom:12px;">کدام روزهای هفته کلاس دارید؟ در روزهای بدون کلاس، فقط تکالیف ثبت می‌شود و حضور در آمار حساب نمی‌شود.</p>
+      <div id="weeklyDaysContainer" class="weekly-grid"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:16px; margin-bottom:12px;">پشتیبان‌گیری</h3>
+      <p style="color:var(--text-muted); font-size:13px; margin-bottom:12px;">داده‌ها در مرورگر شما ذخیره می‌شوند. به طور منظم پشتیبان بگیرید.</p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-primary" id="exportBtn">📥 ذخیره پشتیبان</button>
+        <button class="btn btn-secondary" id="importBtn">📤 بازیابی از فایل</button>
+        <input type="file" id="importFile" accept=".json" style="display:none;">
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:16px; margin-bottom:12px;">درباره</h3>
+      <p style="color:var(--text-muted); font-size:13px;">ابزار حضور و غیاب و پیگیری تکالیف — نسخه ۴.۰<br>ساخته شده برای معلمان عزیز ❤️</p>
+    </div>
+  </section>
+</main>
+
+<div class="student-overlay" id="studentOverlay">
+  <div class="student-page">
+    <div class="student-page-header">
+      <button class="btn btn-secondary btn-sm" id="studentBack">→ بازگشت</button>
+      <div class="student-page-title" id="studentPageName">...</div>
+    </div>
+    <div id="studentPageBody"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-title" id="modalTitle">عنوان</div>
+    <div id="modalBody"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="modalCancel">انصراف</button>
+      <button class="btn btn-primary" id="modalConfirm">تأیید</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// JALALI CONVERSION
+// ============================================================
+const JAL_BREAKS = [-61, 9, 38, 199, 426, 686, 756, 818, 1111, 1181, 1210, 1635, 2060, 2097, 2192, 2262, 2324, 2394, 2456, 3178];
+function _div(a, b) { return ~~(a / b); }
+function _mod(a, b) { return a - ~~(a / b) * b; }
+function jalCal(jy) {
+  const bl = JAL_BREAKS.length, gy = jy + 621;
+  let leapJ = -14, jp = JAL_BREAKS[0], jm, jump, leap, leapG, march, n;
+  for (let i = 1; i < bl; i++) {
+    jm = JAL_BREAKS[i]; jump = jm - jp;
+    if (jy < jm) break;
+    leapJ = leapJ + _div(jump, 33) * 8 + _div(_mod(jump, 33), 4);
+    jp = jm;
+  }
+  n = jy - jp;
+  leapJ = leapJ + _div(n, 33) * 8 + _div(_mod(n, 33) + 3, 4);
+  if (_mod(jump, 33) === 4 && jump - n === 4) leapJ += 1;
+  leapG = _div(gy, 4) - _div((_div(gy, 100) + 1) * 3, 4) - 150;
+  march = 20 + leapJ - leapG;
+  if (jump - n < 6) n = n - jump + _div(jump + 4, 33) * 33;
+  leap = _mod(_mod(n + 1, 33) - 1, 4);
+  if (leap === -1) leap = 4;
+  return { leap, gy, march };
+}
+function g2d(gy, gm, gd) {
+  let d = _div((gy + _div(gm - 8, 6) + 100100) * 1461, 4) + _div(153 * _mod(gm + 9, 12) + 2, 5) + gd - 34840408;
+  d = d - _div(_div(gy + 100100 + _div(gm - 8, 6), 100) * 3, 4) + 752;
+  return d;
+}
+function d2g(jdn) {
+  let j = 4 * jdn + 139361631;
+  j = j + _div(_div(4 * jdn + 183187720, 146097) * 3, 4) * 4 - 3908;
+  const i = _div(_mod(j, 1461), 4) * 5 + 308;
+  const gd = _div(_mod(i, 153), 5) + 1;
+  const gm = _mod(_div(i, 153), 12) + 1;
+  const gy = _div(j, 1461) - 100100 + _div(8 - gm, 6);
+  return { gy, gm, gd };
+}
+function j2d(jy, jm, jd) {
+  const r = jalCal(jy);
+  return g2d(r.gy, 3, r.march) + (jm - 1) * 31 - _div(jm, 7) * (jm - 7) + jd - 1;
+}
+function d2j(jdn) {
+  const gy = d2g(jdn).gy;
+  let jy = gy - 621;
+  const r = jalCal(jy);
+  const jdn1f = g2d(gy, 3, r.march);
+  let k = jdn - jdn1f, jm, jd;
+  if (k >= 0) {
+    if (k <= 185) { jm = 1 + _div(k, 31); jd = _mod(k, 31) + 1; return [jy, jm, jd]; }
+    k -= 186;
+  } else {
+    jy -= 1; k += 179;
+    if (r.leap === 1) k += 1;
+  }
+  jm = 7 + _div(k, 30); jd = _mod(k, 30) + 1;
+  return [jy, jm, jd];
+}
+function jalaliToISO(jy, jm, jd) {
+  const jdn = j2d(jy, jm, jd);
+  const { gy, gm, gd } = d2g(jdn);
+  return `${gy}-${String(gm).padStart(2, '0')}-${String(gd).padStart(2, '0')}`;
+}
+function isoToJalaliParts(iso) {
+  const [gy, gm, gd] = iso.split('-').map(Number);
+  const jdn = g2d(gy, gm, gd);
+  return d2j(jdn);
+}
+function isLeapJalali(jy) { return jalCal(jy).leap === 0; }
+function getDaysInJalaliMonth(jy, jm) {
+  if (jm <= 6) return 31;
+  if (jm <= 11) return 30;
+  return isLeapJalali(jy) ? 30 : 29;
+}
+function toLatinDigits(s) {
+  return String(s).replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+}
+function parseShamsiInput(str) {
+  if (!str) return null;
+  const parts = toLatinDigits(str).trim().split(/[\/\-]/).map(x => parseInt(x, 10));
+  if (parts.length !== 3 || parts.some(isNaN)) return null;
+  const [jy, jm, jd] = parts;
+  if (jy < 1300 || jy > 1500 || jm < 1 || jm > 12 || jd < 1 || jd > 31) return null;
+  try { return jalaliToISO(jy, jm, jd); } catch (e) { return null; }
+}
+function isoToShamsiInput(iso) {
+  const [jy, jm, jd] = isoToJalaliParts(iso);
+  return `${jy}/${String(jm).padStart(2, '0')}/${String(jd).padStart(2, '0')}`;
+}
+
+// ============================================================
+// STATE
+// ============================================================
+const STORAGE_KEY = 'attendance_hw_v1';
+const DEFAULT_WEEKLY_DAYS = [true, true, true, true, true, false, false];
+
+let state = {
+  version: 1,
+  settings: { schoolName: '', teacherName: '', darkMode: false, weeklyClassDays: [...DEFAULT_WEEKLY_DAYS] },
+  classes: [], students: [], records: {}, activeClassId: null
+};
+let selectedDate = todayISO();
+let customFromDateISO = null;
+let customToDateISO = null;
+let expandedAttStudentId = null;
+let expandedSubStudentId = null;
+let currentStudentPage = null;
+let studentPageShowAllDays = false;
+
+function genId(p) { return p + '_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
+function toISO(d) { return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+function fromISO(iso) { const [y,m,d] = iso.split('-').map(Number); return new Date(y, m-1, d); }
+function toShamsi(v) { return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { year:'numeric', month:'2-digit', day:'2-digit' }).format(typeof v === 'string' ? fromISO(v) : v); }
+function toShamsiLong(v) { return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { weekday:'long', year:'numeric', month:'long', day:'numeric' }).format(typeof v === 'string' ? fromISO(v) : v); }
+function todayISO() { return toISO(new Date()); }
+function recordKey(d, c) { return `${d}__${c}`; }
+function getRecord(d, c) { return state.records[recordKey(d, c)] || null; }
+function ensureRecord(d, c) {
+  const k = recordKey(d, c);
+  if (!state.records[k]) state.records[k] = { date: d, classId: c, entries: {} };
+  return state.records[k];
+}
+function getStudentsOfClass(cid) { return state.students.filter(s => s.classId === cid); }
+function getClassById(id) { return state.classes.find(c => c.id === id); }
+function getActiveClass() { return getClassById(state.activeClassId); }
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, ch => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[ch])); }
+function fmtPercent(n) { return Math.round(n) + '٪'; }
+
+function normalizeEntry(e) {
+  const out = { att: e.att || 'present', sub: e.sub || 'sent' };
+  if (out.att === 'absent') out.attType = e.attType || 'unexcused';
+  if (out.sub === 'sent') out.subType = e.subType || 'complete';
+  if (e.attNote) out.attNote = e.attNote;
+  return out;
+}
+function getEntry(rec, sid) {
+  if (!rec) return normalizeEntry({ att: 'present', sub: 'sent' });
+  return normalizeEntry(rec.entries[sid] || { att: 'present', sub: 'sent' });
+}
+
+function sortStudentsByName() {
+  const getLastName = n => { const p = String(n).trim().split(/\s+/); return p.length > 1 ? p[p.length - 1] : n; };
+  state.students.sort((a, b) => {
+    const c = getLastName(a.name).localeCompare(getLastName(b.name), 'fa');
+    return c !== 0 ? c : a.name.localeCompare(b.name, 'fa');
+  });
+}
+
+// ============================================================
+// NO-CLASS DAY LOGIC
+// ============================================================
+function dayOfWeekIndex(dateISO) {
+  const d = fromISO(dateISO);
+  return (d.getDay() + 1) % 7;
+}
+function isNoClassDayClass(dateISO, classId) {
+  const rec = state.records[recordKey(dateISO, classId)];
+  if (rec && typeof rec.noClass === 'boolean') return rec.noClass;
+  const idx = dayOfWeekIndex(dateISO);
+  return !state.settings.weeklyClassDays[idx];
+}
+function isNoClassDay(dateISO) { return isNoClassDayClass(dateISO, state.activeClassId); }
+function setNoClassDay(dateISO, value) {
+  const rec = ensureRecord(dateISO, state.activeClassId);
+  const idx = dayOfWeekIndex(dateISO);
+  const patternValue = !state.settings.weeklyClassDays[idx];
+  if (value === patternValue) {
+    delete rec.noClass;
+    if (Object.keys(rec.entries).length === 0) {
+      delete state.records[recordKey(dateISO, state.activeClassId)];
+    }
+  } else {
+    rec.noClass = value;
+  }
+  saveNow();
+}
+
+// ============================================================
+// DATE PICKER
+// ============================================================
+let datePickerState = null;
+
+function closeDatePicker() {
+  if (!datePickerState) return;
+  if (datePickerState.panelEl && datePickerState.panelEl.parentNode) {
+    datePickerState.panelEl.parentNode.removeChild(datePickerState.panelEl);
+  }
+  document.removeEventListener('click', datePickerOutsideHandler, true);
+  document.removeEventListener('keydown', datePickerKeyHandler, true);
+  window.removeEventListener('scroll', datePickerScrollHandler, true);
+  window.removeEventListener('resize', datePickerScrollHandler, true);
+  datePickerState = null;
+}
+function datePickerOutsideHandler(e) {
+  if (!datePickerState) return;
+  const panel = datePickerState.panelEl;
+  if (panel && panel.contains(e.target)) return;
+  if (e.target === datePickerState.anchor) return;
+  closeDatePicker();
+}
+function datePickerKeyHandler(e) { if (e.key === 'Escape') { e.preventDefault(); closeDatePicker(); } }
+function datePickerScrollHandler() { positionDatePicker(); }
+function positionDatePicker() {
+  if (!datePickerState) return;
+  const { anchor, panelEl } = datePickerState;
+  if (!panelEl || !anchor) return;
+  const rect = anchor.getBoundingClientRect();
+  const pw = panelEl.offsetWidth || 310;
+  const ph = panelEl.offsetHeight || 360;
+  let top = rect.bottom + 6;
+  let left = rect.left;
+  if (left + pw > window.innerWidth - 10) left = window.innerWidth - pw - 10;
+  if (left < 10) left = 10;
+  if (top + ph > window.innerHeight - 10) {
+    top = rect.top - ph - 6;
+    if (top < 10) top = 10;
+  }
+  panelEl.style.top = top + 'px';
+  panelEl.style.left = left + 'px';
+}
+function openDatePicker(anchor, initialISO, onSelect, opts = {}) {
+  closeDatePicker();
+  const startISO = initialISO || todayISO();
+  let [jy, jm, jd] = isoToJalaliParts(startISO);
+  const panel = document.createElement('div');
+  panel.className = 'date-picker-panel';
+  panel.innerHTML = `
+    <div class="dp-header">
+      <button class="dp-nav" data-nav="prev" title="ماه قبل">‹</button>
+      <div class="dp-title"></div>
+      <button class="dp-nav" data-nav="next" title="ماه بعد">›</button>
+    </div>
+    <div class="dp-weekdays"></div>
+    <div class="dp-grid"></div>
+    <div class="dp-footer">
+      <button class="dp-today" data-nav="today">امروز</button>
+    </div>
+  `;
+  document.body.appendChild(panel);
+  datePickerState = { anchor, iso: startISO, onSelect, panelEl: panel, viewYear: jy, viewMonth: jm, opts };
+  panel.addEventListener('click', e => {
+    const nav = e.target.closest('[data-nav]');
+    if (nav) {
+      if (nav.dataset.nav === 'prev') {
+        datePickerState.viewMonth--;
+        if (datePickerState.viewMonth < 1) { datePickerState.viewMonth = 12; datePickerState.viewYear--; }
+        renderCalendarPanel(); positionDatePicker();
+      } else if (nav.dataset.nav === 'next') {
+        datePickerState.viewMonth++;
+        if (datePickerState.viewMonth > 12) { datePickerState.viewMonth = 1; datePickerState.viewYear++; }
+        renderCalendarPanel(); positionDatePicker();
+      } else if (nav.dataset.nav === 'today') {
+        const iso = todayISO();
+        if (datePickerState.onSelect) datePickerState.onSelect(iso);
+        closeDatePicker();
+      }
+      return;
+    }
+    const dayBtn = e.target.closest('[data-day]');
+    if (dayBtn) {
+      const iso = dayBtn.dataset.day;
+      if (datePickerState.onSelect) datePickerState.onSelect(iso);
+      closeDatePicker();
+    }
+  });
+  renderCalendarPanel(); positionDatePicker();
+  setTimeout(() => {
+    document.addEventListener('click', datePickerOutsideHandler, true);
+    document.addEventListener('keydown', datePickerKeyHandler, true);
+    window.addEventListener('scroll', datePickerScrollHandler, true);
+    window.addEventListener('resize', datePickerScrollHandler, true);
+  }, 0);
+}
+function renderCalendarPanel() {
+  if (!datePickerState) return;
+  const { viewYear, viewMonth, panelEl, iso, opts } = datePickerState;
+  const monthFormatter = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { year: 'numeric', month: 'long' });
+  const titleText = monthFormatter.format(fromISO(jalaliToISO(viewYear, viewMonth, 15)));
+  panelEl.querySelector('.dp-title').textContent = titleText;
+  const wd = ['ش', 'ی', 'د', 'س', 'چ', 'پ', 'ج'];
+  panelEl.querySelector('.dp-weekdays').innerHTML = wd.map(d => `<div class="dp-wd">${d}</div>`).join('');
+  const daysInMonth = getDaysInJalaliMonth(viewYear, viewMonth);
+  const firstDayISO = jalaliToISO(viewYear, viewMonth, 1);
+  const firstJS = fromISO(firstDayISO).getDay();
+  const firstP = (firstJS + 1) % 7;
+  const todayIso = todayISO();
+  const classId = opts.classId || state.activeClassId;
+  const hasData = (isoStr) => !!state.records[recordKey(isoStr, classId)];
+  let html = '';
+  for (let i = 0; i < firstP; i++) html += '<div class="dp-cell dp-empty"></div>';
+  for (let d = 1; d <= daysInMonth; d++) {
+    const isoStr = jalaliToISO(viewYear, viewMonth, d);
+    const cls = ['dp-cell', 'dp-day'];
+    if (isoStr === todayIso) cls.push('dp-today-mark');
+    if (isoStr === iso) cls.push('dp-selected');
+    const has = hasData(isoStr);
+    const nc = isNoClassDayClass(isoStr, classId);
+    if (has) cls.push('has-data');
+    if (nc) cls.push('has-noclass');
+    let dot = '';
+    if (nc) dot = '<span class="dp-dot noclass"></span>';
+    else if (has) dot = '<span class="dp-dot"></span>';
+    html += `<button class="${cls.join(' ')}" data-day="${isoStr}">${d}${dot}</button>`;
+  }
+  panelEl.querySelector('.dp-grid').innerHTML = html;
+}
+
+// ============================================================
+// LOAD / SAVE
+// ============================================================
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = { ...state, ...parsed, settings: { ...state.settings, ...(parsed.settings || {}) } };
+    }
+  } catch (e) { console.warn(e); }
+  if (!state.classes || state.classes.length === 0) {
+    const cid = genId('c');
+    state.classes = [{ id: cid, name: 'کلاس من' }];
+    state.activeClassId = cid;
+  }
+  if (!state.activeClassId || !state.classes.find(c => c.id === state.activeClassId)) {
+    state.activeClassId = state.classes[0].id;
+  }
+  if (!state.students) state.students = [];
+  if (!state.records) state.records = {};
+  if (!state.settings.weeklyClassDays || !Array.isArray(state.settings.weeklyClassDays) || state.settings.weeklyClassDays.length !== 7) {
+    state.settings.weeklyClassDays = [...DEFAULT_WEEKLY_DAYS];
+  }
+}
+
+let saveTimer = null;
+function saveState() { clearTimeout(saveTimer); saveTimer = setTimeout(saveNow, 300); }
+function saveNow() {
+  clearTimeout(saveTimer);
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); showAutosave(); }
+  catch (e) { console.error(e); }
+}
+function showAutosave() {
+  const el = document.getElementById('autosaveBadge');
+  if (!el) return;
+  const t = new Date().toLocaleTimeString('fa-IR', { hour:'2-digit', minute:'2-digit' });
+  el.textContent = `✓ ذخیره شد — ${t}`;
+}
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._timer);
+  el._timer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (e) {
+    const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); return true;
+  }
+}
+
+// ============================================================
+// TABS
+// ============================================================
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    closeDatePicker();
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const pid = tab.dataset.page;
+    document.getElementById('page-' + pid).classList.add('active');
+    if (pid === 'report') renderReport();
+    if (pid === 'students') renderStudentsPage();
+    if (pid === 'today') renderTodayPage();
+    if (pid === 'settings') renderSettingsPage();
+  });
+});
+function activateTab(pid) { const t = document.querySelector(`.tab[data-page="${pid}"]`); if (t) t.click(); }
+
+// ============================================================
+// THEME
+// ============================================================
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', state.settings.darkMode ? 'dark' : 'light');
+  document.getElementById('darkToggle').textContent = state.settings.darkMode ? '☀️' : '🌙';
+}
+document.getElementById('darkToggle').addEventListener('click', () => {
+  state.settings.darkMode = !state.settings.darkMode;
+  applyTheme(); saveState();
+});
+
+// ============================================================
+// CLASS SELECTOR
+// ============================================================
+function renderClassSelect() {
+  const sel = document.getElementById('classSelect');
+  sel.innerHTML = '';
+  state.classes.forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c.id; opt.textContent = c.name;
+    if (c.id === state.activeClassId) opt.selected = true;
+    sel.appendChild(opt);
+  });
+}
+document.getElementById('classSelect').addEventListener('change', e => {
+  state.activeClassId = e.target.value;
+  expandedAttStudentId = null; expandedSubStudentId = null;
+  saveNow();
+  renderTodayPage(); renderStudentsPage(); renderReport();
+});
+
+// ============================================================
+// TREND & SNAPSHOT (فاز ۳)
+// ============================================================
+function getStudentTrend(sid, classId) {
+  const today = new Date(); today.setHours(0,0,0,0);
+  const thisWeekStart = new Date(today); thisWeekStart.setDate(today.getDate() - 6);
+  const lastWeekEnd = new Date(thisWeekStart); lastWeekEnd.setDate(thisWeekStart.getDate() - 1);
+  const lastWeekStart = new Date(lastWeekEnd); lastWeekStart.setDate(lastWeekEnd.getDate() - 6);
+  const twsISO = toISO(thisWeekStart);
+  const tISO = toISO(today);
+  const lwsISO = toISO(lastWeekStart);
+  const lweISO = toISO(lastWeekEnd);
+
+  let thisSent = 0, thisTotal = 0, lastSent = 0, lastTotal = 0;
+  Object.keys(state.records).forEach(k => {
+    const rec = state.records[k];
+    if (rec.classId !== classId) return;
+    if (isNoClassDayClass(rec.date, classId)) return;
+    const e = getEntry(rec, sid);
+    if (rec.date >= twsISO && rec.date <= tISO) {
+      thisTotal++;
+      if (e.sub === 'sent') thisSent++;
+    } else if (rec.date >= lwsISO && rec.date <= lweISO) {
+      lastTotal++;
+      if (e.sub === 'sent') lastSent++;
+    }
+  });
+
+  if (thisTotal < 2) return null;
+  const thisPct = thisSent / thisTotal * 100;
+  const lastPct = lastTotal >= 2 ? lastSent / lastTotal * 100 : null;
+
+  if (lastPct !== null) {
+    const diff = thisPct - lastPct;
+    if (diff >= 20) return { type: 'up', emoji: '📈', tooltip: 'بهبود یافته' };
+    if (diff <= -20) return { type: 'down', emoji: '📉', tooltip: 'افت داشته' };
+  }
+  if (thisPct < 60) return { type: 'warn', emoji: '⚠️', tooltip: 'نیاز به توجه' };
+  return null;
+}
+
+function getTodaySnapshot() {
+  const students = getStudentsOfClass(state.activeClassId);
+  const rec = getRecord(selectedDate, state.activeClassId);
+  const hasRecord = !!rec;
+  let sent = 0, notSent = 0;
+  students.forEach(s => {
+    const e = getTodayEntry(s.id);
+    if (e.sub === 'sent') sent++; else notSent++;
+  });
+
+  const today = new Date(); today.setHours(0,0,0,0);
+  const weekStart = new Date(today); weekStart.setDate(today.getDate() - 6);
+  const wsISO = toISO(weekStart);
+  const tISO = toISO(today);
+
+  let weekSent = 0, weekTotal = 0;
+  Object.keys(state.records).forEach(k => {
+    const r = state.records[k];
+    if (r.classId !== state.activeClassId) return;
+    if (r.date < wsISO || r.date > tISO) return;
+    if (isNoClassDayClass(r.date, state.activeClassId)) return;
+    students.forEach(s => {
+      weekTotal++;
+      const e = getEntry(r, s.id);
+      if (e.sub === 'sent') weekSent++;
+    });
+  });
+  const weekAvg = weekTotal > 0 ? weekSent / weekTotal * 100 : 0;
+
+  const lwEnd = new Date(weekStart); lwEnd.setDate(weekStart.getDate() - 1);
+  const lwStart = new Date(lwEnd); lwStart.setDate(lwEnd.getDate() - 6);
+  const lwsISO = toISO(lwStart);
+  const lweISO = toISO(lwEnd);
+
+  let lwSent = 0, lwTotal = 0;
+  Object.keys(state.records).forEach(k => {
+    const r = state.records[k];
+    if (r.classId !== state.activeClassId) return;
+    if (r.date < lwsISO || r.date > lweISO) return;
+    if (isNoClassDayClass(r.date, state.activeClassId)) return;
+    students.forEach(s => {
+      lwTotal++;
+      const e = getEntry(r, s.id);
+      if (e.sub === 'sent') lwSent++;
+    });
+  });
+  const lwAvg = lwTotal > 0 ? lwSent / lwTotal * 100 : null;
+  const diff = lwAvg !== null ? weekAvg - lwAvg : null;
+
+  let attention = 0;
+  students.forEach(s => {
+    const t = getStudentTrend(s.id, state.activeClassId);
+    if (t && (t.type === 'warn' || t.type === 'down')) attention++;
+  });
+
+  return { sent, notSent, weekAvg, diff, attention, hasRecord, total: students.length };
+}
+
+function renderTodaySnapshot() {
+  const bar = document.getElementById('snapshotBar');
+  if (!bar) return;
+  const s = getTodaySnapshot();
+
+  const diffHtml = s.diff !== null ?
+    `<span class="snap-diff ${s.diff >= 0 ? 'up' : 'down'}">${s.diff >= 0 ? '▲' : '▼'}${Math.abs(Math.round(s.diff))}٪</span>` : '';
+
+  bar.innerHTML = `
+    <div class="snap-item">
+      <span class="snap-label">امروز</span>
+      <span class="snap-value">${s.sent} از ${s.total}</span>
+    </div>
+    <div class="snap-item">
+      <span class="snap-label">این هفته</span>
+      <span class="snap-value">${Math.round(s.weekAvg)}٪${diffHtml}</span>
+    </div>
+    <div class="snap-item ${s.attention > 0 ? 'attention' : ''}" id="attentionSnap" title="دانش‌آموزان نیازمند توجه">
+      <span class="snap-label">🚨 نیاز به توجه</span>
+      <span class="snap-value">${s.attention > 0 ? s.attention + ' نفر' : '—'}</span>
+    </div>
+  `;
+
+  const attEl = document.getElementById('attentionSnap');
+  if (attEl && s.attention > 0) {
+    attEl.addEventListener('click', () => activateTab('report'));
+  }
+}
+
+function renderUnrecordedBanner() {
+  const container = document.getElementById('unrecordedBannerContainer');
+  if (!container) return;
+  const rec = getRecord(selectedDate, state.activeClassId);
+  if (rec) {
+    container.innerHTML = '';
+    return;
+  }
+  const students = getStudentsOfClass(state.activeClassId);
+  if (students.length === 0) {
+    container.innerHTML = '';
+    return;
+  }
+  container.innerHTML = `
+    <div class="unrecorded-banner">
+      <div class="ub-text">⚠️ <strong>این روز هنوز ثبت نشده</strong> — وضعیت فعلی فقط پیش‌نمایش است</div>
+      <button class="btn btn-success btn-sm" id="confirmAllToday">✓ ثبت همه به‌عنوان حاضر و فرستاد</button>
+    </div>
+  `;
+  const btn = document.getElementById('confirmAllToday');
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const rec2 = ensureRecord(selectedDate, state.activeClassId);
+      students.forEach(s => { rec2.entries[s.id] = { att: 'present', sub: 'sent' }; });
+      saveNow();
+      renderTodayPage();
+      toast('همه ثبت شدند');
+    });
+  }
+}
+
+// ============================================================
+// TODAY PAGE
+// ============================================================
+function renderTodayPage() {
+  const cls = getActiveClass();
+  document.getElementById('todayDate').textContent = toShamsiLong(selectedDate);
+  document.getElementById('todayClass').textContent = cls ? cls.name : '';
+  document.getElementById('todayDateInput').value = isoToShamsiInput(selectedDate);
+
+  const noClass = isNoClassDay(selectedDate);
+  const dayTypeBar = document.getElementById('dayTypeBar');
+  const actionsBar = document.getElementById('todayActions');
+
+  if (noClass) {
+    dayTypeBar.innerHTML = `
+      <span class="no-class-badge">🚫 این روز بدون کلاس است — فقط تکالیف ثبت می‌شود</span>
+      <button class="btn btn-secondary btn-sm" id="toggleNoClass">در واقع کلاس داشتیم</button>
+    `;
+    actionsBar.innerHTML = `
+      <button class="btn btn-success" id="allSentOnly">✓ همه فرستادند</button>
+      <button class="btn btn-secondary btn-sm" id="clearToday">حذف ثبت این روز</button>
+    `;
+  } else {
+    dayTypeBar.innerHTML = `
+      <button class="btn btn-secondary btn-sm" id="toggleNoClass" title="اگر این روز کلاس نداشتید">🚫 این روز بدون کلاس بود</button>
+    `;
+    actionsBar.innerHTML = `
+      <button class="btn btn-success" id="allPresentSent">✓ همه حاضر و فرستادند</button>
+      <button class="btn btn-secondary btn-sm" id="clearToday">حذف ثبت این روز</button>
+    `;
+  }
+
+  document.getElementById('toggleNoClass').addEventListener('click', () => {
+    setNoClassDay(selectedDate, !noClass);
+    expandedAttStudentId = null; expandedSubStudentId = null;
+    renderTodayPage();
+  });
+
+  const allBtn = document.getElementById(noClass ? 'allSentOnly' : 'allPresentSent');
+  if (allBtn) {
+    allBtn.addEventListener('click', () => {
+      const students = getStudentsOfClass(state.activeClassId);
+      if (students.length === 0) return toast('دانش‌آموزی وجود ندارد');
+      const rec = ensureRecord(selectedDate, state.activeClassId);
+      students.forEach(s => { rec.entries[s.id] = { att: 'present', sub: 'sent' }; });
+      expandedAttStudentId = null; expandedSubStudentId = null;
+      saveNow(); renderTodayPage();
+      toast(noClass ? 'همه «فرستاد» شدند' : 'همه «حاضر و فرستاد» شدند');
+    });
+  }
+
+  document.getElementById('clearToday').addEventListener('click', () => {
+    const k = recordKey(selectedDate, state.activeClassId);
+    if (!state.records[k]) return toast('این روز ثبت نشده است');
+    showModal('حذف ثبت این روز', 'آیا مطمئنید؟', () => {
+      delete state.records[k];
+      saveNow(); renderTodayPage(); toast('حذف شد');
+    });
+  });
+
+  renderTodaySnapshot();
+  renderUnrecordedBanner();
+  renderTodayList();
+}
+
+function setTodayEntry(studentId, patch) {
+  const rec = ensureRecord(selectedDate, state.activeClassId);
+  const prev = normalizeEntry(rec.entries[studentId] || { att: 'present', sub: 'sent' });
+  const merged = { ...prev, ...patch };
+  if (merged.att === 'present') { delete merged.attType; delete merged.attNote; }
+  if (merged.sub === 'not-sent') delete merged.subType;
+  rec.entries[studentId] = merged;
+  saveState();
+  renderUnrecordedBanner();
+  renderTodayList();
+}
+
+function clickPresent(sid) {
+  setTodayEntry(sid, { att: 'present' });
+  if (expandedAttStudentId === sid) expandedAttStudentId = null;
+  renderTodayList();
+}
+function clickAbsent(sid) {
+  setTodayEntry(sid, { att: 'absent', attType: 'unexcused' });
+  expandedAttStudentId = sid;
+  renderTodayList();
+}
+function clickExcused(sid) {
+  setTodayEntry(sid, { attType: 'excused' });
+  renderTodayList();
+}
+function clickUnexcused(sid) {
+  const rec = ensureRecord(selectedDate, state.activeClassId);
+  const cur = normalizeEntry(rec.entries[sid] || {});
+  delete cur.attNote;
+  cur.attType = 'unexcused';
+  rec.entries[sid] = cur;
+  saveState();
+  renderTodayList();
+}
+function clickSent(sid) {
+  setTodayEntry(sid, { sub: 'sent', subType: 'complete' });
+  expandedSubStudentId = sid;
+  renderTodayList();
+}
+function clickNotSent(sid) {
+  setTodayEntry(sid, { sub: 'not-sent' });
+  if (expandedSubStudentId === sid) expandedSubStudentId = null;
+  renderTodayList();
+}
+function clickComplete(sid) { setTodayEntry(sid, { subType: 'complete' }); expandedSubStudentId = null; renderTodayList(); }
+function clickIncomplete(sid) { setTodayEntry(sid, { subType: 'incomplete' }); expandedSubStudentId = null; renderTodayList(); }
+function clickLate(sid) { setTodayEntry(sid, { subType: 'late' }); expandedSubStudentId = null; renderTodayList(); }
+
+function renderTodayList() {
+  const students = getStudentsOfClass(state.activeClassId);
+  const list = document.getElementById('todayList');
+  const q = (document.getElementById('studentSearch').value || '').trim().toLowerCase();
+  const filtered = q ? students.filter(s => s.name.toLowerCase().includes(q)) : students;
+  const noClass = isNoClassDay(selectedDate);
+
+  if (students.length === 0) {
+    list.innerHTML = `<div class="empty"><div class="emoji">👥</div><p>هنوز دانش‌آموزی اضافه نکرده‌اید.</p><button class="btn btn-primary" id="gotoStudentsBtn">افزودن دانش‌آموز</button></div>`;
+    const b = document.getElementById('gotoStudentsBtn');
+    if (b) b.addEventListener('click', () => activateTab('students'));
+    updateSummary(); return;
+  }
+
+  list.innerHTML = '';
+  filtered.forEach(s => {
+    const e = getTodayEntry(s.id);
+    const trend = getStudentTrend(s.id, state.activeClassId);
+    const trendHtml = trend ? `<span class="trend-badge" title="${trend.tooltip}">${trend.emoji}</span>` : '';
+    const row = document.createElement('div');
+    row.className = 'student-row';
+
+    let attToggleHtml = '';
+    if (!noClass) {
+      attToggleHtml = `
+        <div class="toggle-group">
+          <button class="toggle-btn ${e.att === 'present' ? 'active present' : ''}" data-att="present">حاضر</button>
+          <button class="toggle-btn ${e.att === 'absent' ? 'active absent' : ''}" data-att="absent">غایب</button>
+        </div>
+      `;
+    }
+
+    row.innerHTML = `
+      <div class="student-row-main">
+        <div class="student-name" data-name title="مشاهده پرونده">${trendHtml}${escapeHtml(s.name)}</div>
+        ${attToggleHtml}
+        <div class="toggle-group">
+          <button class="toggle-btn ${e.sub === 'sent' ? 'active sent' : ''}" data-sub="sent">فرستاد</button>
+          <button class="toggle-btn ${e.sub === 'not-sent' ? 'active not-sent' : ''}" data-sub="not-sent">نفرستاد</button>
+        </div>
+      </div>
+    `;
+    row.querySelector('[data-name]').addEventListener('click', () => openStudentPage(s.id));
+    if (!noClass) {
+      row.querySelector('[data-att="present"]').addEventListener('click', () => clickPresent(s.id));
+      row.querySelector('[data-att="absent"]').addEventListener('click', () => clickAbsent(s.id));
+    }
+    row.querySelector('[data-sub="sent"]').addEventListener('click', () => clickSent(s.id));
+    row.querySelector('[data-sub="not-sent"]').addEventListener('click', () => clickNotSent(s.id));
+
+    if (!noClass && e.att === 'absent' && expandedAttStudentId === s.id) {
+      const subOpts = document.createElement('div');
+      subOpts.className = 'sub-options';
+      let noteHtml = '';
+      if (e.attType === 'excused') {
+        noteHtml = `<input type="text" class="att-note-input" placeholder="یادداشت: بیماری، سفر..." value="${escapeHtml(e.attNote || '')}">`;
+      }
+      subOpts.innerHTML = `
+        <span class="sub-hint">نوع غیبت:</span>
+        <div class="toggle-group">
+          <button class="toggle-btn ${e.attType === 'excused' ? 'active absent excused' : ''}" data-attsub="excused">موجه</button>
+          <button class="toggle-btn ${e.attType === 'unexcused' ? 'active absent unexcused' : ''}" data-attsub="unexcused">غیرموجه</button>
+        </div>
+        ${noteHtml}
+      `;
+      subOpts.querySelector('[data-attsub="excused"]').addEventListener('click', () => clickExcused(s.id));
+      subOpts.querySelector('[data-attsub="unexcused"]').addEventListener('click', () => clickUnexcused(s.id));
+      const noteInput = subOpts.querySelector('.att-note-input');
+      if (noteInput) {
+        noteInput.addEventListener('change', () => {
+          const rec = ensureRecord(selectedDate, state.activeClassId);
+          const e2 = normalizeEntry(rec.entries[s.id] || { att: 'present', sub: 'sent' });
+          const val = noteInput.value.trim();
+          if (val) e2.attNote = val; else delete e2.attNote;
+          rec.entries[s.id] = e2;
+          saveState();
+        });
+      }
+      row.appendChild(subOpts);
+    } else if (!noClass && e.att === 'absent' && e.attType === 'excused') {
+      const badge = document.createElement('button');
+      badge.className = 'sub-badge';
+      badge.textContent = e.attNote ? `غیبت موجه — ${e.attNote}` : 'غیبت موجه';
+      badge.addEventListener('click', () => { expandedAttStudentId = s.id; expandedSubStudentId = null; renderTodayList(); });
+      row.appendChild(badge);
+    }
+
+    if (e.sub === 'sent' && expandedSubStudentId === s.id) {
+      const subOpts = document.createElement('div');
+      subOpts.className = 'sub-options';
+      subOpts.innerHTML = `
+        <span class="sub-hint">کیفیت:</span>
+        <div class="toggle-group">
+          <button class="toggle-btn ${e.subType === 'complete' ? 'active sent' : ''}" data-subsub="complete">کامل</button>
+          <button class="toggle-btn ${e.subType === 'incomplete' ? 'active incomplete' : ''}" data-subsub="incomplete">ناقص</button>
+          <button class="toggle-btn ${e.subType === 'late' ? 'active late' : ''}" data-subsub="late">دیرکرد</button>
+        </div>
+      `;
+      subOpts.querySelector('[data-subsub="complete"]').addEventListener('click', () => clickComplete(s.id));
+      subOpts.querySelector('[data-subsub="incomplete"]').addEventListener('click', () => clickIncomplete(s.id));
+      subOpts.querySelector('[data-subsub="late"]').addEventListener('click', () => clickLate(s.id));
+      row.appendChild(subOpts);
+    } else if (e.sub === 'sent' && e.subType !== 'complete') {
+      const badge = document.createElement('button');
+      badge.className = 'sub-badge';
+      badge.textContent = e.subType === 'incomplete' ? 'تکلیف ناقص' : 'ارسال دیرکرد';
+      badge.addEventListener('click', () => { expandedSubStudentId = s.id; expandedAttStudentId = null; renderTodayList(); });
+      row.appendChild(badge);
+    }
+
+    list.appendChild(row);
+  });
+  updateSummary();
+}
+
+function getTodayEntry(sid) {
+  const rec = getRecord(selectedDate, state.activeClassId);
+  return getEntry(rec, sid);
+}
+
+function updateSummary() {
+  const students = getStudentsOfClass(state.activeClassId);
+  let sent = 0, notSent = 0;
+  students.forEach(s => {
+    const e = getTodayEntry(s.id);
+    if (e.sub === 'sent') sent++; else notSent++;
+  });
+  document.getElementById('sentCount').textContent = String(sent);
+  document.getElementById('notSentCount').textContent = String(notSent);
+}
+
+document.getElementById('studentSearch').addEventListener('input', renderTodayList);
+
+const todayDateInputEl = document.getElementById('todayDateInput');
+todayDateInputEl.addEventListener('click', (e) => {
+  e.preventDefault();
+  if (datePickerState && datePickerState.anchor === todayDateInputEl) { closeDatePicker(); return; }
+  openDatePicker(todayDateInputEl, selectedDate, (iso) => {
+    selectedDate = iso;
+    expandedAttStudentId = null; expandedSubStudentId = null;
+    renderTodayPage();
+  }, { classId: state.activeClassId });
+});
+
+document.getElementById('goTodayBtn').addEventListener('click', () => {
+  closeDatePicker();
+  selectedDate = todayISO();
+  expandedAttStudentId = null; expandedSubStudentId = null;
+  renderTodayPage();
+});
+
+// ============================================================
+// STUDENTS PAGE
+// ============================================================
+function renderStudentsPage() {
+  const cls = getActiveClass();
+  document.getElementById('studentsClassLabel').textContent = cls ? cls.name : '';
+  const students = getStudentsOfClass(state.activeClassId);
+  const list = document.getElementById('studentsList');
+  if (students.length === 0) {
+    list.innerHTML = `<div class="empty" style="padding:20px;"><p style="margin:0;">دانش‌آموزی نیست.</p></div>`;
+  } else {
+    list.innerHTML = students.map(s => `
+      <div class="student-row">
+        <div class="student-row-main">
+          <div class="student-name" data-view="${s.id}" title="مشاهده پرونده">${escapeHtml(s.name)}</div>
+          <button class="icon-btn" data-action="edit" data-id="${s.id}" title="ویرایش نام">✏️</button>
+          <button class="icon-btn" data-action="delete" data-id="${s.id}" title="حذف">🗑️</button>
+        </div>
+      </div>
+    `).join('');
+    list.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => openStudentPage(b.dataset.view)));
+    list.querySelectorAll('[data-action="edit"]').forEach(b => b.addEventListener('click', () => {
+      const s = state.students.find(x => x.id === b.dataset.id);
+      showPrompt('ویرایش نام', s.name, val => {
+        if (val && val.trim()) {
+          s.name = val.trim(); sortStudentsByName();
+          saveNow(); renderStudentsPage(); renderTodayList(); toast('ذخیره شد');
+        }
+      });
+    }));
+    list.querySelectorAll('[data-action="delete"]').forEach(b => b.addEventListener('click', () => {
+      const s = state.students.find(x => x.id === b.dataset.id);
+      showModal('حذف دانش‌آموز', `«${s.name}» حذف شود؟`, () => {
+        state.students = state.students.filter(x => x.id !== s.id);
+        saveNow(); renderStudentsPage(); renderTodayList(); toast('حذف شد');
+      });
+    }));
+  }
+
+  const cl = document.getElementById('classesList');
+  cl.innerHTML = state.classes.map(c => {
+    const cnt = state.students.filter(s => s.classId === c.id).length;
+    return `<div class="student-row"><div class="student-row-main">
+      <div class="student-name">${escapeHtml(c.name)} <span style="color:var(--text-muted); font-size:12px; font-weight:400;">(${cnt} نفر)</span></div>
+      <button class="icon-btn" data-caction="rename" data-id="${c.id}" title="تغییر نام">✏️</button>
+      ${state.classes.length > 1 ? `<button class="icon-btn" data-caction="delete" data-id="${c.id}" title="حذف">🗑️</button>` : ''}
+    </div></div>`;
+  }).join('');
+  cl.querySelectorAll('[data-caction="rename"]').forEach(b => b.addEventListener('click', () => {
+    const c = state.classes.find(x => x.id === b.dataset.id);
+    showPrompt('نام جدید کلاس', c.name, val => {
+      if (val && val.trim()) {
+        c.name = val.trim(); saveNow(); renderClassSelect(); renderStudentsPage(); renderTodayPage(); toast('تغییر کرد');
+      }
+    });
+  }));
+  cl.querySelectorAll('[data-caction="delete"]').forEach(b => b.addEventListener('click', () => {
+    const c = state.classes.find(x => x.id === b.dataset.id);
+    if (state.classes.length <= 1) return;
+    showModal('حذف کلاس', `کلاس «${c.name}» و تمام دانش‌آموزان و سوابقش حذف شود؟`, () => {
+      state.classes = state.classes.filter(x => x.id !== c.id);
+      state.students = state.students.filter(s => s.classId !== c.id);
+      Object.keys(state.records).forEach(k => { if (state.records[k].classId === c.id) delete state.records[k]; });
+      if (state.activeClassId === c.id) state.activeClassId = state.classes[0].id;
+      saveNow(); renderClassSelect(); renderStudentsPage(); renderTodayPage(); renderReport(); toast('حذف شد');
+    });
+  }));
+}
+
+document.getElementById('addStudentBtn').addEventListener('click', () => {
+  showPrompt('نام دانش‌آموز', '', val => {
+    if (val && val.trim()) {
+      state.students.push({ id: genId('s'), classId: state.activeClassId, name: val.trim() });
+      sortStudentsByName(); saveNow(); renderStudentsPage(); renderTodayList(); toast('اضافه شد');
+    }
+  });
+});
+
+document.getElementById('bulkAddBtn').addEventListener('click', () => {
+  showTextarea('افزودن گروهی', 'هر نام در یک خط:', text => {
+    if (!text) return;
+    const names = text.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+    if (!names.length) return toast('نامی وارد نشده');
+    names.forEach(name => state.students.push({ id: genId('s'), classId: state.activeClassId, name }));
+    sortStudentsByName(); saveNow(); renderStudentsPage(); renderTodayList();
+    toast(`${names.length} دانش‌آموز اضافه شد`);
+  });
+});
+
+document.getElementById('addClassBtn').addEventListener('click', () => {
+  showPrompt('نام کلاس جدید', '', val => {
+    if (val && val.trim()) {
+      const c = { id: genId('c'), name: val.trim() };
+      state.classes.push(c); state.activeClassId = c.id;
+      saveNow(); renderClassSelect(); renderStudentsPage(); renderTodayPage(); renderReport(); toast('کلاس اضافه شد');
+    }
+  });
+});
+
+// ============================================================
+// SETTINGS PAGE
+// ============================================================
+function renderSettingsPage() {
+  const container = document.getElementById('weeklyDaysContainer');
+  if (!container) return;
+  const labels = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه'];
+  container.innerHTML = labels.map((lbl, i) => `
+    <label class="weekly-day-item ${state.settings.weeklyClassDays[i] ? 'on' : ''}">
+      <input type="checkbox" data-wd="${i}" ${state.settings.weeklyClassDays[i] ? 'checked' : ''}>
+      <span>${lbl}</span>
+    </label>
+  `).join('');
+  container.querySelectorAll('[data-wd]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      state.settings.weeklyClassDays[+cb.dataset.wd] = cb.checked;
+      saveState();
+      renderSettingsPage();
+      renderTodayPage();
+    });
+  });
+}
+
+// ============================================================
+// MODALS
+// ============================================================
+function openModal(title, bodyHtml, onConfirm, opts = {}) {
+  closeDatePicker();
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML = bodyHtml;
+  document.getElementById('modalOverlay').classList.add('open');
+  const confirmBtn = document.getElementById('modalConfirm');
+  const cancelBtn = document.getElementById('modalCancel');
+  confirmBtn.textContent = opts.confirmText || 'تأیید';
+  confirmBtn.className = 'btn ' + (opts.confirmClass || 'btn-primary');
+  const newConfirm = confirmBtn.cloneNode(true);
+  confirmBtn.parentNode.replaceChild(newConfirm, confirmBtn);
+  const newCancel = cancelBtn.cloneNode(true);
+  cancelBtn.parentNode.replaceChild(newCancel, cancelBtn);
+  newConfirm.addEventListener('click', () => { if (onConfirm) onConfirm(); closeModal(); });
+  newCancel.addEventListener('click', closeModal);
+  newCancel.style.display = opts.hideCancel ? 'none' : '';
+}
+function closeModal() {
+  closeDatePicker();
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+document.getElementById('modalOverlay').addEventListener('click', e => { if (e.target.id === 'modalOverlay') closeModal(); });
+function showModal(title, text, onConfirm) { openModal(title, `<p style="color:var(--text-muted);">${escapeHtml(text)}</p>`, onConfirm); }
+function showPrompt(title, def, onConfirm) {
+  openModal(title, `<div class="form-row"><input type="text" id="promptInput" value="${escapeHtml(def || '')}"></div>`, () => onConfirm(document.getElementById('promptInput').value));
+  setTimeout(() => {
+    const inp = document.getElementById('promptInput');
+    if (inp) { inp.focus(); inp.select(); inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); document.getElementById('modalConfirm').click(); } }); }
+  }, 50);
+}
+function showTextarea(title, placeholder, onConfirm) {
+  openModal(title, `<div class="form-row"><textarea id="promptTextarea" rows="8" placeholder="${escapeHtml(placeholder)}"></textarea></div>`, () => onConfirm(document.getElementById('promptTextarea').value));
+  setTimeout(() => { const t = document.getElementById('promptTextarea'); if (t) t.focus(); }, 50);
+}
+
+// ============================================================
+// STUDENT OVERLAY PAGE
+// ============================================================
+function openStudentPage(sid) {
+  const student = state.students.find(s => s.id === sid);
+  if (!student) return;
+  currentStudentPage = sid;
+  studentPageShowAllDays = false;
+  document.getElementById('studentPageName').textContent = student.name;
+  renderStudentPage();
+  document.getElementById('studentOverlay').classList.add('open');
+}
+function closeStudentPage() {
+  closeDatePicker();
+  currentStudentPage = null;
+  document.getElementById('studentOverlay').classList.remove('open');
+  if (document.getElementById('page-today').classList.contains('active')) renderTodayList();
+  if (document.getElementById('page-report').classList.contains('active')) renderReport();
+}
+document.getElementById('studentBack').addEventListener('click', closeStudentPage);
+
+function getStudentStats(sid, classId, days) {
+  const stats = { total: 0, totalAtt: 0, present: 0, absent: 0, excused: 0, unexcused: 0, sent: 0, notSent: 0, complete: 0, incomplete: 0, late: 0 };
+  const dateLimit = days ? new Date() : null;
+  if (dateLimit) { dateLimit.setHours(0,0,0,0); dateLimit.setDate(dateLimit.getDate() - days + 1); }
+  const limitISO = dateLimit ? toISO(dateLimit) : '0000-00-00';
+  Object.keys(state.records).forEach(k => {
+    const rec = state.records[k];
+    if (rec.classId !== classId) return;
+    if (rec.date < limitISO) return;
+    stats.total++;
+    const e = getEntry(rec, sid);
+    const nc = isNoClassDayClass(rec.date, classId);
+    if (!nc) {
+      stats.totalAtt++;
+      if (e.att === 'present') { stats.present++; }
+      else { stats.absent++; if (e.attType === 'excused') stats.excused++; else stats.unexcused++; }
+    }
+    if (e.sub === 'sent') { stats.sent++; if (e.subType === 'complete') stats.complete++; else if (e.subType === 'incomplete') stats.incomplete++; else stats.late++; }
+    else { stats.notSent++; }
+  });
+  stats.attendancePct = stats.totalAtt ? Math.round(stats.present / stats.totalAtt * 100) : 0;
+  stats.submissionPct = stats.total ? Math.round(stats.sent / stats.total * 100) : 0;
+  return stats;
+}
+
+function buildParentText(student, stats, rangeLabel) {
+  const lines = [];
+  lines.push(`سلام والد گرامی ${student.name} عزیز`);
+  lines.push('');
+  lines.push(`گزارش ${rangeLabel}:`);
+  if (stats.totalAtt > 0) {
+    lines.push(`• حضور: ${stats.present} از ${stats.totalAtt} روز کلاس‌دار`);
+  } else {
+    lines.push('• حضور: در این دوره روز کلاس‌دار نداشتیم');
+  }
+  lines.push(`• ارسال تکالیف: ${stats.sent} از ${stats.total} روز`);
+  if (stats.sent > 0) {
+    const qParts = [];
+    if (stats.complete) qParts.push(`${stats.complete} کامل`);
+    if (stats.incomplete) qParts.push(`${stats.incomplete} ناقص`);
+    if (stats.late) qParts.push(`${stats.late} دیرکرد`);
+    if (qParts.length) lines.push(`• کیفیت تکالیف: ${qParts.join('، ')}`);
+  }
+  if (stats.absent > 0) {
+    const aParts = [];
+    if (stats.excused) aParts.push(`${stats.excused} موجه`);
+    if (stats.unexcused) aParts.push(`${stats.unexcused} غیرموجه`);
+    lines.push(`• غیبت‌ها: ${aParts.join('، ')}`);
+  }
+  lines.push('');
+  const subOk = stats.submissionPct >= 85;
+  const attOk = stats.totalAtt === 0 || stats.attendancePct >= 85;
+  if (subOk && attOk) {
+    lines.push('عملکرد فرزند شما در این دوره عالی بوده است. از تلاش ایشان و همراهی شما سپاسگزاریم.');
+  } else if (stats.submissionPct >= 60 && (stats.totalAtt === 0 || stats.attendancePct >= 60)) {
+    lines.push('وضعیت کلی مناسب است. خواهشمندیم در پیگیری تکالیف همراهی بیشتری بفرمایید.');
+  } else {
+    lines.push('وضعیت نیازمند توجه جدی است. لطفاً در اولین فرصت با اینجانب تماس بگیرید.');
+  }
+  lines.push('');
+  lines.push('با تشکر،');
+  if (state.settings.teacherName) lines.push(state.settings.teacherName);
+  else lines.push('معلم کلاس');
+  return lines.join('\n');
+}
+
+function renderStudentPage() {
+  const sid = currentStudentPage;
+  if (!sid) return;
+  const student = state.students.find(s => s.id === sid);
+  if (!student) { closeStudentPage(); return; }
+  const classId = student.classId;
+  const stats = getStudentStats(sid, classId, 30);
+  const rangeLabel = '۳۰ روز اخیر';
+
+  const timelineRows = [];
+  const today = new Date(); today.setHours(0,0,0,0);
+  if (studentPageShowAllDays) {
+    Object.keys(state.records).forEach(k => {
+      const rec = state.records[k];
+      if (rec.classId !== classId) return;
+      timelineRows.push(rec.date);
+    });
+    timelineRows.sort((a,b) => b.localeCompare(a));
+  } else {
+    for (let i = 0; i < 30; i++) {
+      const d = new Date(today); d.setDate(d.getDate() - i);
+      timelineRows.push(toISO(d));
+    }
+  }
+
+  const timelineHtml = timelineRows.map(dateISO => {
+    const rec = state.records[recordKey(dateISO, classId)];
+    const hasRecord = !!rec;
+    const nc = isNoClassDayClass(dateISO, classId);
+    const e = hasRecord ? getEntry(rec, sid) : null;
+    const dateStr = toShamsiLong(dateISO);
+    let statusHtml = '';
+    if (hasRecord) {
+      const parts = [];
+      if (nc) {
+        parts.push('<span class="status-badge noclass">بدون کلاس</span>');
+      } else {
+        if (e.att === 'present') parts.push('<span class="status-badge present">حاضر</span>');
+        else if (e.attType === 'excused') {
+          const noteTxt = e.attNote ? ` — ${escapeHtml(e.attNote)}` : '';
+          parts.push(`<span class="status-badge absent excused">غایب موجه${noteTxt}</span>`);
+        }
+        else parts.push('<span class="status-badge absent">غایب غیرموجه</span>');
+      }
+      if (e.sub === 'sent') {
+        if (e.subType === 'complete') parts.push('<span class="status-badge sent">فرستاد • کامل</span>');
+        else if (e.subType === 'incomplete') parts.push('<span class="status-badge incomplete">فرستاد • ناقص</span>');
+        else parts.push('<span class="status-badge late">فرستاد • دیرکرد</span>');
+      } else {
+        parts.push('<span class="status-badge not-sent">نفرستاد</span>');
+      }
+      statusHtml = parts.join('');
+    } else if (nc) {
+      statusHtml = '<span class="status-badge noclass">بدون کلاس</span>';
+    } else {
+      statusHtml = '<span class="status-badge muted">ثبت نشده</span>';
+    }
+    const btnLabel = hasRecord ? '✏️' : '➕';
+    const btnTitle = hasRecord ? 'ویرایش این روز' : 'افزودن این روز';
+    return `<div class="timeline-row ${hasRecord ? '' : 'no-record'}">
+      <div class="timeline-date">${dateStr}</div>
+      <div class="timeline-status">${statusHtml}</div>
+      <button class="icon-btn" data-edit-day="${dateISO}" title="${btnTitle}">${btnLabel}</button>
+    </div>`;
+  }).join('');
+
+  const parentText = buildParentText(student, stats, rangeLabel);
+  const attDisplay = stats.totalAtt > 0 ? fmtPercent(stats.attendancePct) : '—';
+  const attCountDisplay = stats.totalAtt > 0 ? `${stats.present}/${stats.totalAtt}` : '—';
+
+  document.getElementById('studentPageBody').innerHTML = `
+    <div class="stat-cards">
+      <div class="stat-card"><div class="stat-num">${attDisplay}</div><div class="stat-lbl">حضور (${rangeLabel})</div></div>
+      <div class="stat-card"><div class="stat-num">${fmtPercent(stats.submissionPct)}</div><div class="stat-lbl">مشارکت</div></div>
+      <div class="stat-card"><div class="stat-num">${stats.sent}/${stats.total}</div><div class="stat-lbl">ارسال تکلیف</div></div>
+      <div class="stat-card"><div class="stat-num">${attCountDisplay}</div><div class="stat-lbl">حضور (تعداد)</div></div>
+    </div>
+
+    ${stats.total === 0 ? `<div class="callout info">هنوز هیچ روزی برای این کلاس ثبت نشده است.</div>` : ''}
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
+        <h3 style="font-size:15px;">📝 پیام برای والدین</h3>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-sm" id="resetParentText">🔄 بازسازی</button>
+          <button class="btn btn-primary btn-sm" id="copyParentText">📋 کپی</button>
+        </div>
+      </div>
+      <textarea class="parent-text-area" id="parentTextArea">${escapeHtml(parentText)}</textarea>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:15px; margin-bottom:12px;">📅 خط زمانی</h3>
+      <div class="timeline" id="timelineContainer">${timelineHtml}</div>
+      <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-secondary btn-sm" id="toggleAllDays">${studentPageShowAllDays ? 'نمایش ۳۰ روز اخیر' : 'نمایش تمام روزهای ثبت‌شده'}</button>
+        <button class="btn btn-primary btn-sm" id="addNewDayBtn">➕ افزودن روز دلخواه</button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('resetParentText').addEventListener('click', () => {
+    document.getElementById('parentTextArea').value = buildParentText(student, stats, rangeLabel);
+  });
+  document.getElementById('copyParentText').addEventListener('click', async () => {
+    const text = document.getElementById('parentTextArea').value;
+    await copyText(text);
+    toast('متن کپی شد');
+  });
+  document.getElementById('toggleAllDays').addEventListener('click', () => {
+    studentPageShowAllDays = !studentPageShowAllDays;
+    renderStudentPage();
+  });
+  document.getElementById('addNewDayBtn').addEventListener('click', () => {
+    const anchor = document.getElementById('addNewDayBtn');
+    if (datePickerState && datePickerState.anchor === anchor) { closeDatePicker(); return; }
+    openDatePicker(anchor, todayISO(), (iso) => {
+      openDayEditor(sid, classId, iso);
+    }, { classId: classId });
+  });
+
+  document.querySelectorAll('[data-edit-day]').forEach(btn => {
+    btn.addEventListener('click', () => openDayEditor(sid, classId, btn.dataset.editDay));
+  });
+}
+
+function setStudentDayStatus(sid, classId, dateISO, patch) {
+  const rec = ensureRecord(dateISO, classId);
+  if (typeof patch.noClass === 'boolean') {
+    rec.noClass = patch.noClass;
+  }
+  const prev = normalizeEntry(rec.entries[sid] || { att: 'present', sub: 'sent' });
+  const merged = { ...prev };
+  if ('att' in patch) merged.att = patch.att;
+  if ('attType' in patch) merged.attType = patch.attType;
+  if ('attNote' in patch) merged.attNote = patch.attNote;
+  if ('sub' in patch) merged.sub = patch.sub;
+  if ('subType' in patch) merged.subType = patch.subType;
+  if (merged.att === 'present') { delete merged.attType; delete merged.attNote; }
+  if (merged.sub === 'not-sent') delete merged.subType;
+  rec.entries[sid] = merged;
+  saveState();
+  if (currentStudentPage === sid) renderStudentPage();
+  if (document.getElementById('page-today').classList.contains('active')) {
+    if (selectedDate === dateISO && state.activeClassId === classId) renderTodayList();
+  }
+}
+
+// ============================================================
+// DAY EDITOR
+// ============================================================
+function openDayEditor(sid, classId, dateISO) {
+  const student = state.students.find(s => s.id === sid);
+  const rec = state.records[recordKey(dateISO, classId)];
+  const isNew = !rec;
+  const entry = getEntry(rec, sid);
+  const noClass = isNoClassDayClass(dateISO, classId);
+  const local = {
+    att: entry.att,
+    attType: entry.attType || 'unexcused',
+    attNote: entry.attNote || '',
+    sub: entry.sub,
+    subType: entry.subType || 'complete',
+    noClass: noClass
+  };
+
+  function renderBody() {
+    const dateStr = toShamsiLong(dateISO);
+    const attSubsHtml = (!local.noClass && local.att === 'absent') ? `
+      <div class="form-row">
+        <label>نوع غیبت</label>
+        <div class="toggle-group" style="display:inline-flex;" id="deAttSubGroup">
+          <button class="toggle-btn ${local.attType === 'excused' ? 'active absent excused' : ''}" data-attsub="excused">موجه</button>
+          <button class="toggle-btn ${local.attType === 'unexcused' ? 'active absent unexcused' : ''}" data-attsub="unexcused">غیرموجه</button>
+        </div>
+      </div>
+      ${local.attType === 'excused' ? `
+        <div class="form-row">
+          <label>یادداشت (اختیاری)</label>
+          <input type="text" id="deAttNote" placeholder="بیماری، سفر..." value="${escapeHtml(local.attNote)}">
+        </div>
+      ` : ''}
+    ` : '';
+    const subSubsHtml = local.sub === 'sent' ? `
+      <div class="form-row">
+        <label>کیفیت</label>
+        <div class="toggle-group" style="display:inline-flex;" id="deSubSubGroup">
+          <button class="toggle-btn ${local.subType === 'complete' ? 'active sent' : ''}" data-subsub="complete">کامل</button>
+          <button class="toggle-btn ${local.subType === 'incomplete' ? 'active incomplete' : ''}" data-subsub="incomplete">ناقص</button>
+          <button class="toggle-btn ${local.subType === 'late' ? 'active late' : ''}" data-subsub="late">دیرکرد</button>
+        </div>
+      </div>
+    ` : '';
+    return `
+      <div class="form-row">
+        <div style="font-weight:600; font-size:15px;">${dateStr}</div>
+        <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(student.name)}</div>
+      </div>
+      ${isNew ? `<div class="callout info" style="font-size:13px; padding:10px 12px;">این روز ثبت نشده. با ذخیره، سایر دانش‌آموزان «حاضر و فرستاد» فرض می‌شوند.</div>` : ''}
+      <div class="form-row">
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:14px;">
+          <input type="checkbox" id="deNoClass" ${local.noClass ? 'checked' : ''} style="width:auto;">
+          <span>این روز کلاس نداشتیم (حضور محاسبه نمی‌شود)</span>
+        </label>
+      </div>
+      ${local.noClass ? '' : `
+        <div class="form-row">
+          <label>حضور</label>
+          <div class="toggle-group" style="display:inline-flex;" id="deAttGroup">
+            <button class="toggle-btn ${local.att === 'present' ? 'active present' : ''}" data-att="present">حاضر</button>
+            <button class="toggle-btn ${local.att === 'absent' ? 'active absent' : ''}" data-att="absent">غایب</button>
+          </div>
+        </div>
+      `}
+      ${attSubsHtml}
+      <div class="form-row">
+        <label>تکلیف</label>
+        <div class="toggle-group" style="display:inline-flex;" id="deSubGroup">
+          <button class="toggle-btn ${local.sub === 'sent' ? 'active sent' : ''}" data-sub="sent">فرستاد</button>
+          <button class="toggle-btn ${local.sub === 'not-sent' ? 'active not-sent' : ''}" data-sub="not-sent">نفرستاد</button>
+        </div>
+      </div>
+      ${subSubsHtml}
+    `;
+  }
+
+  function refresh() {
+    document.getElementById('modalBody').innerHTML = renderBody();
+    bindBody();
+  }
+
+  function bindBody() {
+    const ncCb = document.getElementById('deNoClass');
+    if (ncCb) {
+      ncCb.addEventListener('change', () => { local.noClass = ncCb.checked; refresh(); });
+    }
+    const attGroup = document.getElementById('deAttGroup');
+    if (attGroup) {
+      attGroup.querySelector('[data-att="present"]').addEventListener('click', () => {
+        local.att = 'present'; local.attType = 'unexcused'; local.attNote = ''; refresh();
+      });
+      attGroup.querySelector('[data-att="absent"]').addEventListener('click', () => {
+        local.att = 'absent'; local.attType = local.attType || 'unexcused'; refresh();
+      });
+    }
+    const attSubGroup = document.getElementById('deAttSubGroup');
+    if (attSubGroup) {
+      attSubGroup.querySelector('[data-attsub="excused"]').addEventListener('click', () => { local.attType = 'excused'; refresh(); });
+      attSubGroup.querySelector('[data-attsub="unexcused"]').addEventListener('click', () => { local.attType = 'unexcused'; local.attNote = ''; refresh(); });
+    }
+    const noteInput = document.getElementById('deAttNote');
+    if (noteInput) {
+      noteInput.addEventListener('input', () => { local.attNote = noteInput.value; });
+    }
+    const subGroup = document.getElementById('deSubGroup');
+    if (subGroup) {
+      subGroup.querySelector('[data-sub="sent"]').addEventListener('click', () => {
+        local.sub = 'sent'; local.subType = local.subType || 'complete'; refresh();
+      });
+      subGroup.querySelector('[data-sub="not-sent"]').addEventListener('click', () => { local.sub = 'not-sent'; refresh(); });
+    }
+    const subSubGroup = document.getElementById('deSubSubGroup');
+    if (subSubGroup) {
+      subSubGroup.querySelector('[data-subsub="complete"]').addEventListener('click', () => { local.subType = 'complete'; refresh(); });
+      subSubGroup.querySelector('[data-subsub="incomplete"]').addEventListener('click', () => { local.subType = 'incomplete'; refresh(); });
+      subSubGroup.querySelector('[data-subsub="late"]').addEventListener('click', () => { local.subType = 'late'; refresh(); });
+    }
+  }
+
+  openModal(`ویرایش وضعیت ${student.name}`, renderBody(), () => {
+    const entryToSave = { att: local.att, sub: local.sub, noClass: local.noClass };
+    if (local.att === 'absent') {
+      entryToSave.attType = local.attType;
+      if (local.attType === 'excused' && local.attNote) entryToSave.attNote = local.attNote;
+    }
+    if (local.sub === 'sent') entryToSave.subType = local.subType;
+    setStudentDayStatus(sid, classId, dateISO, entryToSave);
+    toast('ذخیره شد');
+  }, { confirmText: isNew ? 'ایجاد' : 'ذخیره' });
+  bindBody();
+}
+
+// ============================================================
+// REPORT
+// ============================================================
+let currentRange = 'week';
+let sortCol = null, sortDir = 1;
+
+document.querySelectorAll('#reportFilters .chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    closeDatePicker();
+    document.querySelectorAll('#reportFilters .chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    currentRange = chip.dataset.range;
+    const cr = document.getElementById('customRange');
+    if (currentRange === 'custom') cr.classList.add('show'); else cr.classList.remove('show');
+    renderReport();
+  });
+});
+
+const fromDateEl = document.getElementById('fromDate');
+const toDateEl = document.getElementById('toDate');
+
+fromDateEl.addEventListener('click', (e) => {
+  e.preventDefault();
+  if (datePickerState && datePickerState.anchor === fromDateEl) { closeDatePicker(); return; }
+  openDatePicker(fromDateEl, customFromDateISO || todayISO(), (iso) => {
+    customFromDateISO = iso;
+    fromDateEl.value = isoToShamsiInput(iso);
+    renderReport();
+  }, { classId: state.activeClassId });
+});
+toDateEl.addEventListener('click', (e) => {
+  e.preventDefault();
+  if (datePickerState && datePickerState.anchor === toDateEl) { closeDatePicker(); return; }
+  openDatePicker(toDateEl, customToDateISO || todayISO(), (iso) => {
+    customToDateISO = iso;
+    toDateEl.value = isoToShamsiInput(iso);
+    renderReport();
+  }, { classId: state.activeClassId });
+});
+
+function getDateRange() {
+  const today = new Date(); today.setHours(0,0,0,0);
+  if (currentRange === 'week') {
+    const from = new Date(today); from.setDate(from.getDate() - 6);
+    return { from: toISO(from), to: toISO(today) };
+  }
+  if (currentRange === 'month' || currentRange === '30days') {
+    const from = new Date(today); from.setDate(from.getDate() - 29);
+    return { from: toISO(from), to: toISO(today) };
+  }
+  const fromVal = customFromDateISO || toISO(today);
+  const toVal = customToDateISO || toISO(today);
+  return { from: fromVal, to: toVal };
+}
+
+function computeReportData() {
+  const { from, to } = getDateRange();
+  const students = getStudentsOfClass(state.activeClassId);
+  const classId = state.activeClassId;
+  const recordDays = [];
+  Object.keys(state.records).forEach(k => {
+    const rec = state.records[k];
+    if (rec.classId !== classId) return;
+    if (rec.date < from || rec.date > to) return;
+    recordDays.push(rec);
+  });
+  const totalDays = recordDays.length;
+  const classDays = recordDays.filter(rec => !isNoClassDayClass(rec.date, classId)).length;
+  const rows = students.map(s => {
+    let sent = 0, present = 0, complete = 0, incomplete = 0, late = 0, excused = 0, unexcused = 0, attDays = 0;
+    recordDays.forEach(rec => {
+      const e = getEntry(rec, s.id);
+      const nc = isNoClassDayClass(rec.date, classId);
+      if (!nc) {
+        attDays++;
+        if (e.att === 'present') present++;
+        else { if (e.attType === 'excused') excused++; else unexcused++; }
+      }
+      if (e.sub === 'sent') { sent++; if (e.subType === 'complete') complete++; else if (e.subType === 'incomplete') incomplete++; else late++; }
+    });
+    return {
+      id: s.id, name: s.name, days: totalDays, attDays, sent, present, complete, incomplete, late, excused, unexcused,
+      submissionPct: totalDays > 0 ? (sent / totalDays) * 100 : 0,
+      attendancePct: attDays > 0 ? (present / attDays) * 100 : 0
+    };
+  });
+  const avgSubmission = rows.length ? rows.reduce((a,b) => a + b.submissionPct, 0) / rows.length : 0;
+  const avgAttendance = rows.length ? rows.reduce((a,b) => a + b.attendancePct, 0) / rows.length : 0;
+  return { from, to, totalDays, classDays, rows, avgSubmission, avgAttendance };
+}
+
+function categorize(rows) {
+  const cats = { absent: [], notSending: [], presentButNot: [], dropping: [], improving: [] };
+  rows.forEach(r => {
+    if (r.days === 0) return;
+    if (r.attDays > 0 && r.attendancePct < 60) cats.absent.push(r);
+    else if (r.submissionPct < 60) {
+      if (r.attDays === 0 || r.attendancePct >= 80) cats.presentButNot.push(r);
+      else cats.notSending.push(r);
+    }
+  });
+  rows.forEach(r => {
+    const t = getStudentTrend(r.id, state.activeClassId);
+    if (!t) return;
+    if (t.type === 'down') cats.dropping.push(r);
+    else if (t.type === 'up') cats.improving.push(r);
+  });
+  return cats;
+}
+
+// ============================================================
+// DASHBOARD (فاز ۲)
+// ============================================================
+function getDashboardData() {
+  const data = computeReportData();
+  const { from, to } = getDateRange();
+  const classId = state.activeClassId;
+  const students = getStudentsOfClass(classId);
+
+  const fromDate = fromISO(from);
+  const toDate = fromISO(to);
+  const periodLen = Math.round((toDate - fromDate) / 86400000) + 1;
+  const prevTo = new Date(fromDate); prevTo.setDate(prevTo.getDate() - 1);
+  const prevFrom = new Date(prevTo); prevFrom.setDate(prevTo.getDate() - periodLen + 1);
+  const prevFromISO = toISO(prevFrom);
+  const prevToISO = toISO(prevTo);
+
+  let prevSent = 0, prevTotal = 0;
+  Object.keys(state.records).forEach(k => {
+    const rec = state.records[k];
+    if (rec.classId !== classId) return;
+    if (rec.date < prevFromISO || rec.date > prevToISO) return;
+    if (isNoClassDayClass(rec.date, classId)) return;
+    students.forEach(s => {
+      prevTotal++;
+      const e = getEntry(rec, s.id);
+      if (e.sub === 'sent') prevSent++;
+    });
+  });
+  const prevAvg = prevTotal > 0 ? prevSent / prevTotal * 100 : null;
+  const diff = prevAvg !== null ? data.avgSubmission - prevAvg : null;
+
+  const chartData = [];
+  const today = new Date(); today.setHours(0,0,0,0);
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(today); d.setDate(d.getDate() - i);
+    const iso = toISO(d);
+    const rec = state.records[recordKey(iso, classId)];
+    let pct = null;
+    if (rec) {
+      let sent = 0, total = students.length;
+      students.forEach(s => {
+        const e = getEntry(rec, s.id);
+        if (e.sub === 'sent') sent++;
+      });
+      pct = total > 0 ? sent / total * 100 : 0;
+    }
+    chartData.push({ iso, label: d.toLocaleDateString('fa-IR', { weekday: 'short' }), pct });
+  }
+
+  const dayStats = {};
+  Object.keys(state.records).forEach(k => {
+    const rec = state.records[k];
+    if (rec.classId !== classId) return;
+    if (rec.date < from || rec.date > to) return;
+    let sent = 0, total = students.length;
+    students.forEach(s => {
+      const e = getEntry(rec, s.id);
+      if (e.sub === 'sent') sent++;
+    });
+    dayStats[rec.date] = total > 0 ? sent / total * 100 : 0;
+  });
+  let bestDay = null, worstDay = null;
+  Object.keys(dayStats).forEach(d => {
+    if (!bestDay || dayStats[d] > dayStats[bestDay]) bestDay = d;
+    if (!worstDay || dayStats[d] < dayStats[worstDay]) worstDay = d;
+  });
+
+  let statusText, statusClass;
+  if (data.avgSubmission >= 85) { statusText = '🟢 عالی'; statusClass = 'excellent'; }
+  else if (data.avgSubmission >= 70) { statusText = '🟡 خوب، قابل بهبود'; statusClass = 'good'; }
+  else if (data.avgSubmission >= 50) { statusText = '🟠 نیاز به توجه'; statusClass = 'warning'; }
+  else { statusText = '🔴 بحرانی'; statusClass = 'critical'; }
+
+  return {
+    ...data,
+    prevAvg, diff,
+    chartData,
+    bestDay: bestDay ? { date: bestDay, pct: dayStats[bestDay] } : null,
+    worstDay: worstDay ? { date: worstDay, pct: dayStats[worstDay] } : null,
+    statusText, statusClass
+  };
+}
+
+function renderDashboard() {
+  const container = document.getElementById('dashboardContainer');
+  if (!container) return;
+  const d = getDashboardData();
+
+  if (d.totalDays === 0) {
+    container.innerHTML = '';
+    return;
+  }
+
+  const diffHtml = d.diff !== null ?
+    `<div class="dm-diff ${d.diff >= 0 ? 'up' : 'down'}">${d.diff >= 0 ? '▲' : '▼'}${Math.abs(Math.round(d.diff))}٪ نسبت به دوره قبل</div>` : '';
+
+  const chartHtml = d.chartData.map(c => {
+    const pct = c.pct !== null ? c.pct : 0;
+    let barClass = 'mc-bar';
+    if (c.pct === null) barClass += ' empty';
+    else if (pct < 60) barClass += ' low';
+    else if (pct < 80) barClass += ' med';
+    else barClass += ' high';
+    const h = c.pct !== null ? Math.max(pct, 4) : 4;
+    return `<div class="mc-col">
+      <div class="mc-bar-wrap"><div class="${barClass}" style="height:${h}%"></div></div>
+      <div class="mc-lbl">${c.label}</div>
+    </div>`;
+  }).join('');
+
+  const extremesHtml = (d.bestDay || d.worstDay) ? `
+    <div class="day-extremes">
+      ${d.bestDay ? `<div class="de-item"><span class="de-label">بهترین:</span><span>${toShamsi(d.bestDay.date)} (${Math.round(d.bestDay.pct)}٪)</span></div>` : ''}
+      ${d.worstDay && d.bestDay && d.worstDay.date !== d.bestDay.date ? `<div class="de-item"><span class="de-label">بدترین:</span><span>${toShamsi(d.worstDay.date)} (${Math.round(d.worstDay.pct)}٪)</span></div>` : ''}
+    </div>
+  ` : '';
+
+  container.innerHTML = `
+    <div class="dashboard-card">
+      <div class="dash-header">
+        <div class="dash-status ${d.statusClass}">وضعیت کلاس: ${d.statusText}</div>
+        <div style="font-size:12px; color:var(--text-muted);">${d.totalDays} روز ثبت‌شده${d.classDays !== d.totalDays ? ` — ${d.classDays} روز کلاس‌دار` : ''}</div>
+      </div>
+      <div class="dash-metrics">
+        <div class="dash-metric">
+          <div class="dm-num">${fmtPercent(d.avgSubmission)}</div>
+          <div class="dm-lbl">مشارکت</div>
+          ${diffHtml}
+        </div>
+        <div class="dash-metric">
+          <div class="dm-num">${d.classDays > 0 ? fmtPercent(d.avgAttendance) : '—'}</div>
+          <div class="dm-lbl">حضور</div>
+        </div>
+      </div>
+      <div style="font-size:12px; color:var(--text-muted); margin-bottom:4px;">روند ۷ روز اخیر</div>
+      <div class="mini-chart">${chartHtml}</div>
+      ${extremesHtml}
+    </div>
+  `;
+}
+
+function renderReport() {
+  renderDashboard();
+  const data = computeReportData();
+  document.getElementById('avgSubmission').textContent = fmtPercent(data.avgSubmission);
+  document.getElementById('avgAttendance').textContent = data.classDays > 0 ? fmtPercent(data.avgAttendance) : '—';
+
+  const callout = document.getElementById('reportCallout');
+  const cats = categorize(data.rows);
+  const catHtml = [];
+  if (cats.absent.length) {
+    catHtml.push(`<div class="cat-item strong"><div>
+      <div class="cat-label">🔴 غایب مکرر (${cats.absent.length} نفر)</div>
+      <div class="cat-names">${cats.absent.map(r => escapeHtml(r.name)).join('، ')}</div>
+      <div class="cat-action">پیشنهاد: تماس با والدین برای پیگیری علت غیبت</div>
+    </div></div>`);
+  }
+  if (cats.notSending.length) {
+    catHtml.push(`<div class="cat-item medium"><div>
+      <div class="cat-label">🟠 بی‌تکلیف مکرر (${cats.notSending.length} نفر)</div>
+      <div class="cat-names">${cats.notSending.map(r => escapeHtml(r.name)).join('، ')}</div>
+      <div class="cat-action">پیشنهاد: پیام در شاد و یادآوری تکلیف</div>
+    </div></div>`);
+  }
+  if (cats.presentButNot.length) {
+    catHtml.push(`<div class="cat-item medium"><div>
+      <div class="cat-label">🟡 حاضر ولی بی‌تکلیف (${cats.presentButNot.length} نفر)</div>
+      <div class="cat-names">${cats.presentButNot.map(r => escapeHtml(r.name)).join('، ')}</div>
+      <div class="cat-action">پیشنهاد: گفتگوی مستقیم — این گروه از چشم والدین پنهان است</div>
+    </div></div>`);
+  }
+  if (cats.dropping.length) {
+    catHtml.push(`<div class="cat-item strong"><div>
+      <div class="cat-label">📉 افت ناگهانی (${cats.dropping.length} نفر)</div>
+      <div class="cat-names">${cats.dropping.map(r => escapeHtml(r.name)).join('، ')}</div>
+      <div class="cat-action">پیشنهاد: تماس و بررسی تغییر رفتار</div>
+    </div></div>`);
+  }
+  if (cats.improving.length) {
+    catHtml.push(`<div class="cat-item success"><div>
+      <div class="cat-label" style="color:var(--success);">📈 بهبود یافته (${cats.improving.length} نفر)</div>
+      <div class="cat-names">${cats.improving.map(r => escapeHtml(r.name)).join('، ')}</div>
+      <div class="cat-action">پیشنهاد: تشویق در کلاس</div>
+    </div></div>`);
+  }
+  callout.innerHTML = catHtml.join('');
+
+  const container = document.getElementById('reportTableContainer');
+  if (data.rows.length === 0) {
+    container.innerHTML = `<div class="empty"><div class="emoji">📊</div><p>دانش‌آموزی در این کلاس نیست.</p></div>`;
+    return;
+  }
+  if (data.totalDays === 0) {
+    container.innerHTML = `<div class="empty"><div class="emoji">📭</div><p>در این بازه هیچ روزی ثبت نشده است.</p></div>`;
+    return;
+  }
+  let rows = [...data.rows];
+  if (sortCol) {
+    rows.sort((a, b) => {
+      const av = a[sortCol], bv = b[sortCol];
+      if (typeof av === 'string') return av.localeCompare(bv, 'fa') * sortDir;
+      return (av - bv) * sortDir;
+    });
+  }
+  const th = (label, key) => {
+    const arrow = sortCol === key ? (sortDir === 1 ? ' ▲' : ' ▼') : '';
+    return `<th data-sort="${key}">${label}${arrow}</th>`;
+  };
+  const cls = getActiveClass();
+  container.innerHTML = `
+    <div style="margin-bottom:12px; color:var(--text-muted); font-size:13px; line-height:1.8;">
+      ${state.settings.schoolName ? escapeHtml(state.settings.schoolName) + ' — ' : ''}
+      کلاس ${cls ? escapeHtml(cls.name) : ''} — از ${toShamsi(data.from)} تا ${toShamsi(data.to)} — ${data.totalDays} روز ثبت‌شده${data.classDays !== data.totalDays ? ` — ${data.classDays} روز کلاس‌دار` : ''}
+      ${state.settings.teacherName ? '<br>معلم: ' + escapeHtml(state.settings.teacherName) : ''}
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="report-table">
+        <thead><tr>
+          <th>#</th>
+          ${th('نام', 'name')}
+          ${th('حضور', 'attendancePct')}
+          ${th('مشارکت', 'submissionPct')}
+          <th>تکالیف</th>
+        </tr></thead>
+        <tbody>
+          ${rows.map((r, i) => `
+            <tr>
+              <td>${i + 1}</td>
+              <td>${escapeHtml(r.name)}</td>
+              <td>
+                ${r.attDays === 0
+                  ? '<span style="font-size:12px; color:var(--text-muted);">—</span>'
+                  : `<div style="display:flex; align-items:center; gap:6px;">
+                       <div class="progress ${r.attendancePct < 60 ? 'bad' : r.attendancePct < 80 ? 'warn' : ''}"><div style="width:${r.attendancePct}%"></div></div>
+                       <span style="font-size:12px; color:var(--text-muted); min-width:38px;">${fmtPercent(r.attendancePct)}</span>
+                     </div>`}
+              </td>
+              <td>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <div class="progress ${r.submissionPct < 60 ? 'bad' : r.submissionPct < 80 ? 'warn' : ''}"><div style="width:${r.submissionPct}%"></div></div>
+                  <span style="font-size:12px; color:var(--text-muted); min-width:38px;">${fmtPercent(r.submissionPct)}</span>
+                </div>
+              </td>
+              <td>${r.sent} / ${r.days}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+  container.querySelectorAll('th[data-sort]').forEach(th => {
+    th.addEventListener('click', () => {
+      const key = th.dataset.sort;
+      if (sortCol === key) sortDir *= -1; else { sortCol = key; sortDir = 1; }
+      renderReport();
+    });
+  });
+}
+
+function buildReportText() {
+  const data = computeReportData();
+  const cls = getActiveClass();
+  const cats = categorize(data.rows);
+  const lines = [];
+  lines.push('گزارش مشارکت و حضور کلاس');
+  if (state.settings.schoolName) lines.push('مدرسه: ' + state.settings.schoolName);
+  if (state.settings.teacherName) lines.push('معلم: ' + state.settings.teacherName);
+  lines.push('کلاس: ' + (cls ? cls.name : ''));
+  lines.push(`بازه: از ${toShamsi(data.from)} تا ${toShamsi(data.to)} (${data.totalDays} روز ثبت‌شده${data.classDays !== data.totalDays ? ` — ${data.classDays} روز کلاس‌دار` : ''})`);
+  lines.push('');
+  lines.push('میانگین مشارکت کلاس: ' + fmtPercent(data.avgSubmission));
+  lines.push('میانگین حضور کلاس: ' + (data.classDays > 0 ? fmtPercent(data.avgAttendance) : 'بدون روز کلاس‌دار'));
+  lines.push('');
+  if (cats.absent.length) lines.push('غایب مکرر: ' + cats.absent.map(r => r.name).join('، '));
+  if (cats.notSending.length) lines.push('بی‌تکلیف مکرر: ' + cats.notSending.map(r => r.name).join('، '));
+  if (cats.presentButNot.length) lines.push('حاضر ولی بی‌تکلیف: ' + cats.presentButNot.map(r => r.name).join('، '));
+  if (cats.dropping.length) lines.push('افت ناگهانی: ' + cats.dropping.map(r => r.name).join('، '));
+  if (cats.improving.length) lines.push('بهبود یافته: ' + cats.improving.map(r => r.name).join('، '));
+  if (cats.absent.length || cats.notSending.length || cats.presentButNot.length || cats.dropping.length || cats.improving.length) lines.push('');
+  lines.push('جزئیات:');
+  data.rows.forEach(r => {
+    const attPart = r.attDays > 0 ? `حضور ${fmtPercent(r.attendancePct)}` : 'بدون روز کلاس‌دار';
+    let detail = `- ${r.name}: مشارکت ${fmtPercent(r.submissionPct)}، ${attPart} (${r.sent} از ${r.days} تکلیف)`;
+    if (r.incomplete || r.late) {
+      const q = [];
+      if (r.incomplete) q.push(`${r.incomplete} ناقص`);
+      if (r.late) q.push(`${r.late} دیرکرد`);
+      detail += ` [${q.join('، ')}]`;
+    }
+    lines.push(detail);
+  });
+  return lines.join('\n');
+}
+
+function buildCSV() {
+  const data = computeReportData();
+  const lines = [];
+  lines.push(['نام', 'روز ثبت‌شده', 'روز کلاس‌دار', 'حضور', 'درصد حضور', 'ارسال تکلیف', 'درصد مشارکت', 'کامل', 'ناقص', 'دیرکرد', 'غایب موجه', 'غایب غیرموجه'].join(','));
+  data.rows.forEach(r => {
+    const row = [
+      `"${r.name.replace(/"/g, '""')}"`,
+      r.days, r.attDays, r.present,
+      r.attDays > 0 ? Math.round(r.attendancePct) : '',
+      r.sent, Math.round(r.submissionPct),
+      r.complete, r.incomplete, r.late, r.excused, r.unexcused
+    ];
+    lines.push(row.join(','));
+  });
+  return '\ufeff' + lines.join('\n');
+}
+
+document.getElementById('copyReport').addEventListener('click', async () => {
+  await copyText(buildReportText());
+  toast('متن کپی شد');
+});
+document.getElementById('printReport').addEventListener('click', () => { closeDatePicker(); window.print(); });
+document.getElementById('wordReport').addEventListener('click', () => {
+  const data = computeReportData();
+  const cls = getActiveClass();
+  const html = `
+    <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40' dir="rtl">
+    <head><meta charset="utf-8"><title>گزارش</title>
+    <style>body{font-family:Tahoma,sans-serif;direction:rtl}h1{font-size:18px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:6px 10px;text-align:right;font-size:12px}th{background:#f0f0f0}.meta{color:#666;font-size:12px;margin-bottom:10px}</style></head>
+    <body>
+      <h1>گزارش مشارکت و حضور کلاس</h1>
+      <div class="meta">
+        ${state.settings.schoolName ? 'مدرسه: ' + escapeHtml(state.settings.schoolName) + '<br>' : ''}
+        ${state.settings.teacherName ? 'معلم: ' + escapeHtml(state.settings.teacherName) + '<br>' : ''}
+        کلاس: ${cls ? escapeHtml(cls.name) : ''}<br>
+        بازه: از ${toShamsi(data.from)} تا ${toShamsi(data.to)} — ${data.totalDays} روز${data.classDays !== data.totalDays ? ` — ${data.classDays} روز کلاس‌دار` : ''}
+      </div>
+      <p><strong>میانگین مشارکت:</strong> ${fmtPercent(data.avgSubmission)} — <strong>میانگین حضور:</strong> ${data.classDays > 0 ? fmtPercent(data.avgAttendance) : '—'}</p>
+      <table>
+        <thead><tr><th>#</th><th>نام</th><th>حضور</th><th>مشارکت</th><th>تکالیف</th></tr></thead>
+        <tbody>
+          ${data.rows.map((r, i) => `<tr><td>${i+1}</td><td>${escapeHtml(r.name)}</td><td>${r.attDays > 0 ? Math.round(r.attendancePct)+'٪' : '—'}</td><td>${Math.round(r.submissionPct)}٪</td><td>${r.sent} / ${r.days}</td></tr>`).join('')}
+        </tbody>
+      </table>
+    </body></html>
+  `;
+  const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `گزارش-${(cls?.name || 'کلاس').replace(/[\\/:*?"<>|]/g, '-')}-${toShamsi(data.to).replace(/[\\/:*?"<>|]/g, '-')}.doc`;
+  a.click(); URL.revokeObjectURL(url);
+  toast('دانلود شد');
+});
+document.getElementById('csvReport').addEventListener('click', () => {
+  const csv = buildCSV();
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  const cls = getActiveClass();
+  a.download = `گزارش-${(cls?.name || 'کلاس').replace(/[\\/:*?"<>|]/g, '-')}-${toShamsi(todayISO()).replace(/[\\/:*?"<>|]/g, '-')}.csv`;
+  a.click(); URL.revokeObjectURL(url);
+  toast('فایل CSV دانلود شد');
+});
+
+// ==== Quick reports (فاز ۲) ====
+document.getElementById('quickNeedAttention').addEventListener('click', () => {
+  const data = computeReportData();
+  const cats = categorize(data.rows);
+  const all = [...cats.absent, ...cats.notSending, ...cats.presentButNot];
+  if (all.length === 0) return toast('کسی نیازمند توجه نیست 🎉');
+
+  const lines = [];
+  lines.push('🚨 فهرست نیازمندان پیگیری');
+  lines.push('بازه: از ' + toShamsi(data.from) + ' تا ' + toShamsi(data.to));
+  lines.push('');
+  if (cats.absent.length) {
+    lines.push('🔴 غایب مکرر (' + cats.absent.length + ' نفر):');
+    cats.absent.forEach(r => lines.push(`  - ${r.name}: حضور ${Math.round(r.attendancePct)}٪`));
+    lines.push('');
+  }
+  if (cats.notSending.length) {
+    lines.push('🟠 بی‌تکلیف مکرر (' + cats.notSending.length + ' نفر):');
+    cats.notSending.forEach(r => lines.push(`  - ${r.name}: مشارکت ${Math.round(r.submissionPct)}٪`));
+    lines.push('');
+  }
+  if (cats.presentButNot.length) {
+    lines.push('🟡 حاضر ولی بی‌تکلیف (' + cats.presentButNot.length + ' نفر):');
+    cats.presentButNot.forEach(r => lines.push(`  - ${r.name}: حضور ${Math.round(r.attendancePct)}٪، مشارکت ${Math.round(r.submissionPct)}٪`));
+    lines.push('');
+  }
+  if (cats.dropping.length) {
+    lines.push('📉 افت ناگهانی (' + cats.dropping.length + ' نفر):');
+    cats.dropping.forEach(r => lines.push(`  - ${r.name}`));
+  }
+  copyText(lines.join('\n')).then(() => toast('فهرست کپی شد'));
+});
+
+document.getElementById('quickTopStudents').addEventListener('click', () => {
+  const data = computeReportData();
+  const top = data.rows.filter(r => r.submissionPct >= 90 && (r.attDays === 0 || r.attendancePct >= 90))
+    .sort((a,b) => b.submissionPct - a.submissionPct);
+  if (top.length === 0) return toast('دانش‌آموز برتری در این بازه نیست');
+
+  const lines = [];
+  lines.push('🏆 برترین‌های بازه');
+  lines.push('بازه: از ' + toShamsi(data.from) + ' تا ' + toShamsi(data.to));
+  lines.push('');
+  top.forEach(r => {
+    lines.push(`  - ${r.name}: مشارکت ${Math.round(r.submissionPct)}٪${r.attDays > 0 ? `، حضور ${Math.round(r.attendancePct)}٪` : ''}`);
+  });
+  lines.push('');
+  lines.push('این دانش‌آموزان شایسته تشویق هستند 🌟');
+  copyText(lines.join('\n')).then(() => toast('فهرست کپی شد'));
+});
+
+document.getElementById('quickParentMessages').addEventListener('click', openParentMessagesModal);
+
+function openParentMessagesModal() {
+  const data = computeReportData();
+  const rangeLabel = `بازه ${toShamsi(data.from)} تا ${toShamsi(data.to)}`;
+  const students = getStudentsOfClass(state.activeClassId);
+
+  if (students.length === 0) {
+    toast('دانش‌آموزی وجود ندارد');
+    return;
+  }
+
+  const items = students.map(s => {
+    const stats = getStudentStats(s.id, state.activeClassId, null);
+    const text = buildParentText(s, stats, rangeLabel);
+    return { student: s, stats, text };
+  });
+
+  const html = `
+    <div style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">
+      پیام‌های آماده برای هر دانش‌آموز — روی «کپی» هر کدام بزنید یا «کپی همه» را برای متن پیوسته.
+    </div>
+    <div style="max-height:400px; overflow-y:auto; border:1px solid var(--border); border-radius:8px; padding:8px;">
+      ${items.map((it, idx) => `
+        <div style="padding:10px 8px; border-bottom:1px solid var(--border); display:flex; gap:8px; align-items:flex-start;">
+          <div style="flex:1; min-width:0;">
+            <div style="font-weight:600; margin-bottom:4px; font-size:13px;">${escapeHtml(it.student.name)}</div>
+            <div style="font-size:11px; color:var(--text-muted); max-height:70px; overflow:hidden; white-space:pre-wrap;">${escapeHtml(it.text)}</div>
+          </div>
+          <button class="btn btn-primary btn-sm" data-idx="${idx}" data-copy="1">کپی</button>
+        </div>
+      `).join('')}
+    </div>
+    <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn btn-primary" id="copyAllMsgs">📋 کپی همه (${items.length} پیام)</button>
+    </div>
+  `;
+
+  openModal('📨 پیام برای همه والدین', html, null, {
+    confirmText: 'بستن',
+    confirmClass: 'btn-secondary',
+    hideCancel: true
+  });
+
+  setTimeout(() => {
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = items[+btn.dataset.idx];
+        copyText(item.text).then(() => toast('کپی شد'));
+      });
+    });
+    const copyAllBtn = document.getElementById('copyAllMsgs');
+    if (copyAllBtn) {
+      copyAllBtn.addEventListener('click', () => {
+        const allText = items.map(it => it.text + '\n\n' + '─'.repeat(30) + '\n\n').join('');
+        copyText(allText).then(() => toast(`${items.length} پیام کپی شد`));
+      });
+    }
+  }, 50);
+}
+
+// ============================================================
+// SETTINGS (inputs)
+// ============================================================
+function bindSetting(id, key) {
+  const el = document.getElementById(id);
+  el.value = state.settings[key] || '';
+  el.addEventListener('input', () => { state.settings[key] = el.value; saveState(); });
+}
+bindSetting('schoolName', 'schoolName');
+bindSetting('teacherName', 'teacherName');
+
+document.getElementById('exportBtn').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `پشتیبان-حضور-${toISO(new Date())}.json`;
+  a.click(); URL.revokeObjectURL(url);
+  toast('پشتیبان ذخیره شد');
+});
+document.getElementById('importBtn').addEventListener('click', () => document.getElementById('importFile').click());
+document.getElementById('importFile').addEventListener('change', e => {
+  const file = e.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      if (!parsed.classes || !parsed.students) throw new Error('ساختار نامعتبر');
+      showModal('بازیابی پشتیبان', 'داده‌های فعلی جایگزین می‌شوند. ادامه؟', () => {
+        state = { ...state, ...parsed, settings: { ...state.settings, ...(parsed.settings || {}) } };
+        if (!state.settings.weeklyClassDays || state.settings.weeklyClassDays.length !== 7) {
+          state.settings.weeklyClassDays = [...DEFAULT_WEEKLY_DAYS];
+        }
+        sortStudentsByName(); saveNow(); applyTheme();
+        renderClassSelect(); renderTodayPage(); renderStudentsPage(); renderReport();
+        renderSettingsPage();
+        document.getElementById('schoolName').value = state.settings.schoolName || '';
+        document.getElementById('teacherName').value = state.settings.teacherName || '';
+        toast('بازیابی شد');
+      });
+    } catch (err) { toast('خطا: ' + err.message); }
+  };
+  reader.readAsText(file); e.target.value = '';
+});
+
+// ============================================================
+// INIT
+// ============================================================
+function init() {
+  loadState();
+  sortStudentsByName();
+  applyTheme();
+  renderClassSelect();
+  selectedDate = todayISO();
+  const today = toISO(new Date());
+  const weekAgo = toISO(new Date(Date.now() - 6 * 86400000));
+  customFromDateISO = weekAgo;
+  customToDateISO = today;
+  fromDateEl.value = isoToShamsiInput(weekAgo);
+  toDateEl.value = isoToShamsiInput(today);
+  document.getElementById('schoolName').value = state.settings.schoolName || '';
+  document.getElementById('teacherName').value = state.settings.teacherName || '';
+  activateTab('today');
+}
+init();
+
+window.addEventListener('beforeunload', saveNow);
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey && (e.key === 's' || e.key === 'S')) { e.preventDefault(); saveNow(); toast('ذخیره شد'); }
+});
+</script>
+</body>
+</html>
